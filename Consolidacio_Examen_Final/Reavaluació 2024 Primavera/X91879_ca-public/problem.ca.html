@@ -1,0 +1,91 @@
+<h1 id="arbre-nombre-de-fulles-amb-mateix-valor-que-larrel">(Arbre)
+Nombre de fulles amb mateix valor que l’arrel</h1>
+<p>En aquest exercici afegirem un nou mètode
+<span><code>numLeavesLikeRoot</code></span> a la classe
+<span><code>Arbre</code></span>, que es cridarà només quan l’arbre sigui
+no buit, per a calcular el nombre de fulles que tenen el mateix valor
+que l’arrel.</p>
+<p>Per exemple, suposeu que aquest és l’arbre representat per la
+variable <span><code>a</code></span> de tipus
+<span><code>Arbre</code></span>:</p>
+<pre><code>                                          0
+                                          |
+                          ---------------- ----------------
+                         |                                 |
+                         1                                 2
+                         |                                 |
+               ---------- ----------                   ---- ----
+              |                     |                 |         |
+              0                     0                 0         0
+              |                     |                 |         |
+          ---- ----          ------- -------      ----      ---- ----
+         |         |        |               |    |         |         |
+         2         2        0               2    2         0         1
+                   |        |               |    |
+               ---- ----     ----       ----      ----
+              |         |        |     |              |
+              0         0        0     2              1
+                        |        |     |              |
+                    ----     ----       ----      ----
+                   |        |               |    |
+                   2        0               2    2</code></pre>
+<p>Llavors, la crida <span><code>a.numLeavesLikeRoot()</code></span> ha
+de retornar 3.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>Arbre.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Arbre</code></span>. Haureu de buscar dins
+<span><code>Arbre.hh</code></span> les següents línies i implementar el
+mètode que s’hi indica (afegint també algun mètode auxiliar si cal):</p>
+<pre><code>  // Pre: El paràmetre implícit representa un arbre no buit.
+  // Post: Retorna el nombre de fulles de l&#39;arbre representat pel paràmetre implícit
+  //       que tenen el mateix valor que l&#39;arrel.
+  // Descomenteu les següents dues linies i implementeu el mètode:
+  // int numLeavesLikeRoot() const{
+  // }
+private:
+
+  // Afegiu alguna funció auxiliar si ho considereu oportú.
+</code></pre>
+<p>Podeu suposar que el tipus genèric <span><code>T</code></span> de la
+classe té predefinida la operació de comparació
+<span><code>==</code></span>. De fet, es testejarà la vostra
+implementació amb el tipus <span><code>T=int</code></span>. Ara bé, una
+solució que no sigui genèrica es considerarà incorrecta i serà
+invalidada a posteriori, encara que superi els jocs de proves.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs fa include de
+<span><code>Arbre.hh</code></span>. Només cal que pugeu
+<span><code>Arbre.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada conté un nombre arbitrari d’arbres. Cada cas consisteix en
+una descripció d’un arbre binari d’enters. La descripció consisteix en
+un recorregut en preordre dels nodes de l’arbre, amb marques on hi
+anirien els arbres buits. Fixeu-vos en que el programa que us oferim ja
+s’encarrega de llegir aquestes entrades. Només cal que implementeu els
+mètodes abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida conté la corresponent avaluació de
+l’arbre. Fixeu-vos en que el programa que us oferim ja s’encarrega
+d’escriure aquesta avaluació. Només cal que implementeu els mètodes
+abans esmentats.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta, de cost lineal i
+capaç de superar els jocs de proves públics i privats. Entenem com a
+solució lenta una que no és ràpida, però és correcta i capaç de superar
+els jocs de proves públics.</p>
+<p>Una solució que no sigui genèrica (per a qualsevol tipus T amb ==)
+serà invalidada i rebrà nota 0, encara que superi els jocs de
+proves.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:57:12.614Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

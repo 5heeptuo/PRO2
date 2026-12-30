@@ -1,0 +1,34 @@
+<h1 id="freqüències-de-paraules-amb-esborrat">Freqüències de paraules
+amb esborrat</h1>
+<p>Donada una seqüència d’entrada que consisteix en un codi i una
+paraula, si el codi és <code>a</code> cal incrementar la freqüència de
+la paraula que segueix, si el codi és <code>e</code> cal decrementar la
+freqüència de la paraula que segueix, i si el codi és <code>f</code> cal
+escriure a la sortida estàndard la freqüència de la paraula que segueix
+(en la part de la seqüència llegida fins aleshores). Si la paraula no
+existeix, la freqüència és, òbviament, zero.</p>
+<p>Feu servir un <em>diccionari</em> per a implementar aquest problema.
+Per a cada opció, només s’hauria de fer una crida a una única operació
+primitiva de cost logarísmic (normalment <em>find</em>,
+<em>lower_bound</em> o les versions sense iterador de <em>insert</em> i
+<em>erase</em>). La resta haurien de ser de cost constant (normalment
+accés a elements, insercions o esborrats, tot amb iteradors).</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada és una llista de parells <em>(codi, paraula)</em>. El codi
+pot ser <code>a</code>, <code>e</code>, o <code>f</code>. En el primer
+cas, voldrà dir que cal incrementar la freqüència de la paraula que
+segueix. En el segon cas, voldrà dir que cal decrementar la freqüència
+de la paraula que segueix. En el tercer cas, el que caldrà fer és treure
+per pantalla la freqüència de la paraula que segueix per pantalla.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida són les freqüències de les paraules que tindran el codi
+<code>f</code> a davant.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Cal fer servir la classe <code>map</code> de les <code>stl</code>.
+Cal enviar 1 sol fitxer: <code>program.cc</code>.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> J. Baixeries / B. Valles</p>
+<p><span>Generació:</span> 2026-01-25T21:29:08.546Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

@@ -1,0 +1,68 @@
+<h1 id="nombre-de-substrings-que-son-ben-parentitzats">Nombre de
+substrings que son ben parentitzats</h1>
+<p><span><strong>Preliminars:</strong></span></p>
+<p>En aquests preliminars expliquem qué és un mot ben-parentitzat sobre
+<span><code>(,)</code></span>. Si ja teniu clar aquest concepte, podeu
+deixar de llegir els preliminars i anar directament a l’exercici en
+sí.</p>
+<p>Un mot ben parentitzat és un string <span><code>s</code></span>
+format amb els caràcters d’obrir i tancar parèntesis, és a dir
+<span><code>(,)</code></span>, que cumpleix el següent. A base de
+reemplaçar la subseqüència <span><code>()</code></span> pel mot buit,
+tant com sigui possible,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+s’acaba convertint en el mot buit.</p>
+<p>Per exemple, considereu el mot <span><code>(()(()()))</code></span>.
+Si reemplacem les tres ocurrències de <span><code>()</code></span> pel
+mot buit ens queda <span><code>(())</code></span>. Ara, si reemplacem la
+ocurrència de <span><code>()</code></span> pel mot buit ens queda
+<span><code>()</code></span>. Finalment, si reemplacem la nova
+ocurrència de <span><code>()</code></span> pel mot buit ens queda el mot
+buit. Per tant, el mot inicial era ben parentitzat.</p>
+<p>Considereu aquest altre exemple: <span><code>())(()</code></span>. Si
+reemplacem les dues ocurrències de <span><code>()</code></span> per mots
+buits ens queda <span><code>)(</code></span>. Aquí ja no podem aplicar
+cap més reemplaçament. Per tant, el mot inicial no era
+ben-parentitzat.</p>
+<p><span><strong>Exercici:</strong></span></p>
+<p>Tindrem strings d’entrada que son ben-parentitzats. Heu d’implementar
+un programa que, per a cada cas, indica quantes ocurrències de
+substrings seus no-buits son parentitzats.</p>
+<p>Per exemple, amb el cas d’entrada
+<span><code>(()(()()))</code></span>, tenim 3 ocurrències del substring
+ben-parentitzat no-buit <span><code>()</code></span>, 1 ocurrència del
+substring ben-parentitzat no-buit <span><code>(()())</code></span>, i 1
+ocurrència del substring ben-parentitzat no-buit
+<span><code>(()(()()))</code></span>, i no hi ha cap altra ocurrència de
+substring ben-parentitzat no-buit. Per tant, amb aquest cas d’entrada,
+la resposta és 3+1+1, és a dir 5.</p>
+<p><span><strong>Observació:</strong></span> Podeu seguir l’enfocament
+que considereu oportú, i podeu utilitzar qualsevol de les estructures de
+dades presentades al curs (<span><strong>string, vector, stack, queue,
+list, map, set</strong></span>) de la manera que considereu oportuna.
+Noteu, però, que enfocaments diferents poden donar lloc a solucions més
+o menys eficients, i que superin només els jocs de proves públics o tots
+els jocs de proves, de manera que la nota acabarà depenent d’això.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada conté un nombre arbitrari de casos, un per línia. Cada cas
+consisteix en un string ben-parentitzat no-buit sobre
+<span><code>(,)</code></span>.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, escriviu en una línia el nombre d’ocurrències de
+substrings ben-parentitzats no-buits de l’string d’entrada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts:</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta, de cost lineal i
+capaç de superar els jocs de proves públics i privats. Entenem com a
+solució lenta una que no és ràpida, però és correcta i capaç de superar
+els jocs de proves públics.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-25T17:00:13.943Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

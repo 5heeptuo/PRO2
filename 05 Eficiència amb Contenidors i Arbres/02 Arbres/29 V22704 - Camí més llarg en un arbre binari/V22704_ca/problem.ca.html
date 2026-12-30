@@ -1,0 +1,82 @@
+<h1 id="camí-més-llarg-en-un-arbre-binari">Camí més llarg en un arbre
+binari</h1>
+<p>Implementeu una funció <em>recursiva</em> que, donat un arbre binari
+d’enters, retorni la llista de valors que es troben des de l’arrel
+seguint el camí més llarg de l’arbre. En cas que hi hagi varis camins
+màxims, s’haurà d’escollir el camí que va el més a l’esquerra possible.
+Aquesta és la capçalera:</p>
+<pre><code>/**
+ * @brief Retorna els valors del camí més llarg d&#39;un arbre binari.
+ *
+ * Un camí va des de l&#39;arrel de l&#39;arbre fins a una fulla (un node sense fills).
+ * Si hi ha més d&#39;un camí màxim, cal retornar el que va per les branques de més
+ * a l&#39;esquerra possible.
+ *
+ * @param t L&#39;arbre binari.
+ * @returns Els valors dels nodes del camí més llarg de `t`.
+ */
+vector&lt;int&gt; longest_leftmost_path(BinTree&lt;int&gt; t);</code></pre>
+<p>Un exemple d’arbre i la seva sortida corresponent seria:</p>
+<pre><code>longest_leftmost_path( 3            ) =&gt; [3,3,2,1]
+                       |-- 1        
+                       |   |-- #    
+                       |   &#39;-- 5    
+                       &#39;-- 3        
+                           |-- 2    
+                           |   |-- 1
+                           |   &#39;-- 7
+                           &#39;-- #    </code></pre>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>bintree.hh</code></td>
+<td style="text-align: left;">la classe <code>BinTree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de
+<code>BinTree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-inline.hh</code></td>
+<td style="text-align: left;">l’e/s en format &quot;inline&quot;</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vector-io.hh</code></td>
+<td style="text-align: left;">la funció <code>print_vector</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal</td>
+</tr>
+</tbody>
+</table>
+<p>També hi ha un <code>Makefile</code> i el directori
+<code>.vscode</code> que té la configuració per compilar i debuggar amb
+VSCode.</p>
+<p>Cal implementar <code>longest_leftmost_path</code> en un
+<strong>fitxer <code>.cc</code> nou</strong>, compilar (està preparat
+per poder compilar i debuggar amb VSCode), i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La primera línia de l’entrada descriu el format en el que es
+descriuen els arbres, &quot;inline&quot; o &quot;visual&quot;. Després venen un nombre
+arbitrari de casos. Cada cas consisteix en la descripció d’un arbre
+binari d’enters.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida conté el corresponent camí més llarg i més
+a l’esquerra de l’arbre, en un format del que ja s’encarrega el programa
+principal.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>La vostra funció i subfuncions que creeu han de treballar només amb
+arbres. Heu de trobar una solució <em>recursiva</em> del problema.</p>
+<p>Us aconsellem fer aquest problema en dues fases: 1) fer una solució
+correcta malgrat no sigui eficient; i 2) buscar una solució més eficient
+utilitzant immersió.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-04-02T17:11:17.381Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

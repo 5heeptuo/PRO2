@@ -1,0 +1,67 @@
+<h1 id="afegir-el-mètode-push_front-a-la-classe-queue">Afegir el mètode
+push_front a la classe Queue</h1>
+<p>Implementeu un nou mètode de la classe Queue, anomenat
+<span><code>push_front</code></span>, que permeti afegir un element al
+principi de la cua, enlloc de al final com passa amb el mètode
+<span><code>push</code></span> ja existent.</p>
+<p>En cas de dubte, mireu el següent programa i el seu comportament
+descrit en els seus comentaris.</p>
+<pre><code>Queue&lt;int&gt; q;              // q:
+q.push(1);                 // q: 1
+q.push(2);                 // q: 1,2
+q.push(3);                 // q: 1,2,3
+cout &lt;&lt; q.front() &lt;&lt; endl; // escriu 1
+q.push_front(4);           // q: 4,1,2,3
+cout &lt;&lt; q.front() &lt;&lt; endl; // escriu 4
+q.pop()                    // q: 1,2,3
+cout &lt;&lt; q.front() &lt;&lt; endl; // escriu 1</code></pre>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>queue.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Queue</code></span>. Busqueu dins
+<span><code>queue.hh</code></span> les següents línies i implementeu el
+mètode:</p>
+<pre><code>  // Pre:
+  // Post: value ha estat afegit al principi de la cua representada pel paràmetre implícit.
+  //void push_front(T value) {
+  //}</code></pre>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>queue.hh</code></span>.
+Només cal que pugeu <span><code>queue.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una cua d’strings que se suposa
+inicialment buida:</p>
+<pre><code>push x (x és string)
+pop
+front
+size
+push_front x (x és string)</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni
+front sobre cua buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe cua.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>front</code></span>, s’escriurà el
+front actual de la cua. Per a cada instrucció
+<span><code>size</code></span>, s’escriurà la mida de la cua. El
+programa que us oferim ja fa això. Només cal que implementeu el mètode
+abans esmentat.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts:</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta, on cada operació té
+cost <span><strong>CONSTANT</strong></span>, i capaç de superar els jocs
+de proves públics i privats. Entenem com a solució lenta una que no és
+ràpida, però és correcta i capaç de superar els jocs de proves
+públics.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:57:30.930Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

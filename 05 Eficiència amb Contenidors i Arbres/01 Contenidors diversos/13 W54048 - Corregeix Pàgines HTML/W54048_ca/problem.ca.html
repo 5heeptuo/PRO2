@@ -1,0 +1,100 @@
+<h1 id="corregeix-pàgines-html">Corregeix Pàgines HTML</h1>
+<p><em>Aquest problema està basat en el problema &quot;Anti Cross-Site
+Scripting&quot; del D1, a on es definia una pàgina HTML com a una seqüència
+de tags i paraules. El text original de la definició es troba al final
+d’aquest enunciat.</em></p>
+<p>Els navegadors accepten HTML incorrecte i simplement el
+<strong>corregeixen</strong> per ser més amables amb els usuaris.</p>
+<p>Corregir una pàgina HTML vol dir transformar la seqüència de
+<em>tags</em> i paraules rebuda i produir-ne una de nova. Normalment, la
+majoria d’elements de la seqüència es deixen tal com estan, però
+eventualment es poden requerir modificacions com ara: ometre certs
+<em>tags</em> (esborrar-los); o insertar <em>tags</em> nous.</p>
+<p>Així doncs, implementa la funció <code>fix_html</code>, que té les
+modificacions a fer documentades en Doxygen:</p>
+<pre><code>/**
+ * @brief Corregeix una seqüència de paraules que representa 
+ *        una pàgina HTML.
+ * 
+ * Cal fer 3 correccions:
+ * 1. Si un tag de tancar té un nom diferent del tag d&#39;obrir 
+ *    corresponent, cal substituir-lo pel correcte.
+ * 2. Si un tag de tancar no té el seu tag corresponent d&#39;obrir, 
+ *    cal esborrar-lo (és a dir, no afegir-lo al resultat).
+ * 3. Si al final de la seqüència han quedat tags oberts, cal 
+ *    afegir els tags de tancar corresponents.
+ * 
+ * @param  in  Un `stream` d&#39;entrada d&#39;on llegir les paraules
+ *             (S&#39;utilitza igual que `cin`)
+ *
+ * @returns  Un `vector` amb la seqüència HTML corregida
+ */
+vector&lt;string&gt; fix_html(istream&amp; in);</code></pre>
+<p><strong>Avís</strong>: és molt important llegir les paraules del
+paràmetre <code>in</code> en comptes de <code>cin</code>. Es dóna un
+exemple comentat en el fitxer <code>main.cc</code>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Vàries seqüències d’HTML, amb tags i text. Cada seqüència ocupa una
+línia de text diferent. (La lectura línia per línia ja la fa el programa
+principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, es mostra a la sortida la seqüència corregida que ha
+produït la funció <code>fix_html</code>, en una línia. (De l’escriptura
+ja se n’ocupa el programa principal.)</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal, amb la
+entrada/sortida feta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>html_elem.cc</code></td>
+<td style="text-align: left;">un mòdul d’utilitats (com al D1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code>
+còmodament</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">carpeta per compilar i debuggar amb
+VSCode</td>
+</tr>
+</tbody>
+</table>
+<p>Cal implementar <code>fix_html</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar, i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<p><strong>Característiques d’una pàgina HTML (del problema &quot;Anti
+Cross-Site Scripting&quot;)</strong></p>
+<p>Una seqüència HTML està formada per paraules de dos tipus: paraules
+que són <em>tags</em> d’HTML, i paraules que no ho són.</p>
+<p>Els <em>tags</em> HTML sempre tenen un <code>nom</code> delimitat per
+&quot;<code>&lt;</code>&quot; i &quot;<code>&gt;</code>&quot; i tenen dues versions:
+d’<strong>obrir</strong> (<code>&lt;nom&gt;</code>) i de
+<strong>tancar</strong> (<code>&lt;/nom&gt;</code>). Noteu que els de
+tancar tenen una barra (<code>/</code>) com a segon caràcter. Es pot
+pensar que una parella de <em>tags</em> d’obrir i tancar són com dos
+&quot;parèntesis&quot; d’obrir i tancar, però <strong>amb nom</strong>, de tal
+manera que els podem distingir entre ells. Per exemple, l’equivalent a
+&quot;<code>&lt;a&gt;&lt;b&gt;&lt;/b&gt;&lt;/a&gt;</code>&quot; seria
+&quot;<code>(())</code>&quot;, però en el cas dels <em>tags</em> podem distingir
+entre <code>a</code> i <code>b</code>.</p>
+<p>Les paraules d’entrada formen una pàgina HTML correcta quan tots els
+<em>tags</em> d’obrir tenen un <em>tag</em> de tancar corresponent, tal
+com passa amb els parèntesis en una expressió ben parentitzada, però
+aquest cop amb <strong>correspondència de nom</strong>. Per exemple, les
+seqüències següents, una per línia, són pàgines HTML correctes:</p>
+<pre><code>&lt;html&gt; &lt;head&gt; &lt;/head&gt; &lt;body&gt; &lt;/body&gt; &lt;/html&gt;
+&lt;html&gt; &lt;head&gt; &lt;t&gt; &lt;/t&gt; &lt;/head&gt; &lt;body&gt; &lt;a&gt; &lt;/a&gt; &lt;/body&gt; &lt;/html&gt;
+&lt;html&gt; &lt;p&gt; &lt;span&gt; &lt;/span&gt; &lt;/p&gt; &lt;ul&gt; &lt;li&gt; &lt;/li&gt; &lt;/ul&gt; &lt;/html&gt;</code></pre>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:36:55.847Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

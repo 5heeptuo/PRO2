@@ -1,0 +1,75 @@
+<h1 id="determinar-si-un-arbre-general-és-binari">Determinar si un arbre
+general és binari</h1>
+<p>Afegeix un <strong>mètode públic</strong> a la classe
+<code>ArbreGen&lt;T&gt;</code> que determini si l’arbre és binari. Un
+node d’un arbre general representa un arbre binari si és buit, o bé no
+té fills (és una fulla), o bé en té exactament 2.</p>
+<p>La capçalera és la següent:</p>
+<pre><code>/**
+ * @brief Determina si un arbre general és binari. Un node d&#39;un arbre
+ * general representa un arbre binari quan és buit, o bé no té fills,
+ * o bé en té exactament 2.
+ * 
+ * @returns `true` si l&#39;arbre general és binari, `false` altrament.
+ */
+bool is_binary() const;</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Malgrat els arbres binaris poden tenir només un fill (quan alguna de
+les seves dues branques és un arbre buit) en la definició de més amunt
+considerarem que els arbres amb un sol fill no són binaris perquè en
+arbres generals no podem distingir entre fill dret o esquerre.</p>
+<p>Per poder avaluar l’ús de punters, <em>no feu servir altres mètodes,
+ni públics ni privats</em>, de la classe per resoldre el problema,
+accediu sempre als membres privats.</p>
+<p>Recordeu que un arbre general no té fills buits.</p>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ArbreG.hh</code></td>
+<td style="text-align: left;">la classe
+<code>ArbreGen&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ArbreG-io.hh</code></td>
+<td style="text-align: left;">entrada/sortida per
+<code>ArbreGen&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal (gestiona l’entrada
+i sortida)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code> al
+terminal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per compilar i debuggar amb F5</td>
+</tr>
+</tbody>
+</table>
+<p>Per entregar només cal <strong>enviar el fitxer
+<code>ArbreG.hh</code> modificat.</strong></p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p><em>De l’entrada se n’encarrega ja el programa principal.</em>
+L’entrada comença amb un nombre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+que indica quants casos té segueixen. Després hi ha els
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+arbres generals en el format gràfic típic de la classe
+<code>Tree&lt;T&gt;</code> de PRO2. Els diferents cassos estan separats
+per una línia buida.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p><em>De la sortida també se n’encarrega el programa principal.</em> La
+sortida per a cada arbre és &quot;si&quot; o bé &quot;no&quot;, en funció del resultat de
+cridar al mètode <code>is_binary</code> amb l’arbre llegit a
+l’entrada.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Mª Lluïsa Bonet i Pau Fernández</p>
+<p><span>Generació:</span> 2026-01-27T18:48:46.230Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

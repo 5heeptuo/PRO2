@@ -1,0 +1,59 @@
+<h1 id="implementar-mètode-de-la-classe-stack-per-a-intercanviar-els-dos-elements-del-top">Implementar
+mètode de la classe Stack per a intercanviar els dos elements del
+top</h1>
+<p>Implementeu un nou mètode de la classe Stack per a intercanviar els
+dos elements que es troben al cim.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>stack.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Stack</code></span>. Haureu de buscar dins
+<span><code>stack.hh</code></span> la part:</p>
+<pre><code>// Pre: El paràmetre implícit és una pila amb com a mínim dos elements.
+// Post: Els dos valors del cim de la pila s&#39;han intercanviat.
+// Descomenteu les següents dues linies i implementeu la funció:
+// void swap2Topmost() {
+// }</code></pre>
+<p>Haureu de descomentar les dues línies que s’indiquen i implementar
+aquest mètode. No toqueu la resta de la implementació de la classe,
+excepte si, per algun motiu, considereu que necessiteu afegir algun
+mètode auxiliar a la part privada.</p>
+<p>Preferiblement, haurieu d’aconseguir implementar el
+<span><code>swap2Topmost</code></span> a base d’intercanviar punters. De
+fet, un <span><code>swap</code></span> dels valors del cim, o una
+implementació a base d’usar <span><code>push</code></span> i
+<span><code>pop</code></span> us permetrà passar els jocs de proves
+públics (i així obtenir una part de la nota), però no els privats.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>stack.hh</code></span>.
+Només cal que pugeu <span><code>stack.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una pila que se suposa inicialment
+buida:</p>
+<pre><code>push x (x és un string)
+pop
+top
+swap2Topmost</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni top
+sobre pila buida, ni swap2Topmost sobre pila amb menys de dos
+elements).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe pila.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>top</code></span>, s’escriurà el
+top actual de la pila. El programa que us oferim ja fa això. Només cal
+que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 6 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:56:22.881Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

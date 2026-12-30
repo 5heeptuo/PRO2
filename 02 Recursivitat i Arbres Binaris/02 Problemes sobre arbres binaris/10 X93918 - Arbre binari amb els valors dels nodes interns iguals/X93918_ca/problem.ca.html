@@ -1,0 +1,70 @@
+<h1 id="arbre-binari-amb-els-valors-dels-nodes-interns-iguals">Arbre
+binari amb els valors dels nodes interns iguals</h1>
+<p>Donat un arbre binari, les seves <em>fulles</em> són els subarbres
+que tenen les dues branques <code>left</code> i <code>right</code>
+buides. Els <em>nodes interns</em> són tots aquells nodes que no són
+fulles.</p>
+<p>Implementa la funció <code>tree_internal_nodes_equal</code>, que
+determina si, en un arbre binari d’enters, els valors dels nodes interns
+són tots iguals:</p>
+<pre><code>/**
+ * @brief Determina si tots els valors dels nodes interns són iguals
+ * 
+ * @param  t  Un arbre binari d&#39;enters
+ * @returns  `true` si tots els valors dels nodes interns són iguals, 
+ *           `false` altrament.
+ */
+bool tree_internal_nodes_equal(BinTree&lt;int&gt; t);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal, amb la
+entrada/sortida feta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree.hh</code></td>
+<td style="text-align: left;">la classe
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-inline.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida &quot;inline&quot; de
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code>
+còmodament</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">carpeta per compilar i debuggar amb
+VSCode</td>
+</tr>
+</tbody>
+</table>
+<p>Cal implementar <code>tree_internal_nodes_equal</code> en un
+<strong>fitxer <code>.cc</code> nou</strong>, compilar, i finalment
+<strong>enviar només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada comença amb &quot;visual&quot; o &quot;inline&quot; per indicar el format dels
+arbres d’entrada. Després ve una seqüència d’arbres en el format
+indicat. (D’això s’encarrega el programa principal).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada arbre, la sortida és <code>true</code> si tots els valors
+dels nodes interns són iguals, o <code>false</code> altrament. (D’això
+s’encarrega el programa principal.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-04-02T21:43:19.481Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

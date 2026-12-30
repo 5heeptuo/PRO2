@@ -1,0 +1,42 @@
+<h1 id="anagrames">Anagrames</h1>
+<p>Dues paraules són <strong>anagrames</strong> si tenen exactament les
+mateixes lletres i en les mateixes quantitats. Per exemple,
+<code>eat</code>, <code>ate</code> i <code>tea</code> són anagrames
+entre elles, i també ho són <code>listen</code>, <code>silent</code> i
+<code>enlist</code>.</p>
+<p>Feu un programa que llegeixi una seqüència de paraules i les
+classifiqui en grups d’anagrames. Per a cada grup, cal escriure les
+paraules ordenades alfabèticament. Els grups s’han d’escriure en un cert
+ordre (explicat a sota).</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>En aquest problema el centre d’interès és l’eficiència. Cal trobar
+una forma intel·ligent d’agrupar les paraules per evitar comparacions
+innecessàries.</p>
+<p><strong>Pista</strong>: Si ordenem les lletres d’una paraula, obtenim
+una mena de “signatura”. Per exemple, si ordenem les lletres de
+<code>eat</code>, <code>ate</code> i <code>tea</code>, obtenim
+<code>aet</code> en tots tres casos. Dues paraules són anagrames si i
+només si tenen la mateixa signatura. Aquesta signatura es pot fer servir
+com a <strong>clau</strong> d’un <code>map</code>.</p>
+<p>Per ordenar les lletres d’un <code>string s</code>, es pot fer servir
+la funció <code>sort</code> de la llibreria
+<code>&lt;algorithm&gt;</code>:</p>
+<pre><code>#include &lt;algorithm&gt;
+...
+sort(s.begin(), s.end());</code></pre>
+<p>La sortida del programa ha d’estar ordenada per la signatura de cada
+grup, que correspon a l’ordre de les claus del <code>map</code>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada és una seqüència de paraules (en minúscules, sense espais
+interns), una per línia, acabada per fi d’entrada.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada grup d’anagrames, s’escriu una línia amb la signatura del
+grup (les lletres ordenades), seguida de <code>:</code> i un espai, i a
+continuació les paraules del grup ordenades alfabèticament i separades
+per espais. Els grups s’escriuen en ordre de signatura.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:35:39.958Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

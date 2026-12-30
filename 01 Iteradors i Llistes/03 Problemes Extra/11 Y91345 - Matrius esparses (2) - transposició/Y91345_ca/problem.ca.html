@@ -1,0 +1,92 @@
+<h1 id="matrius-esparses-2-transposició">Matrius esparses (2):
+transposició</h1>
+<p>Tal com vam veure al problema <em>Matrius esparses (1):
+conversió</em>, una <strong>matriu esparsa</strong> només emmagatzema
+els elements no nuls. Els tipus usats (definits a
+<code>matrius.hh</code>) són els mateixos:</p>
+<pre><code>struct Casella {
+    int pos;    // índex de columna
+    int valor;  // valor de l&#39;element
+};
+
+struct MatriuEsparsa {
+    int ncols;                   // nombre de columnes
+    vector&lt;list&lt;Casella&gt;&gt; files; // files de la matriu esparsa
+};</code></pre>
+<p>La <strong>transposada</strong> d’una matriu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n \times m</annotation></semantics></math>
+és la matriu
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m \times n</annotation></semantics></math>
+que s’obté intercanviant files i columnes: l’element a la posició
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i, j)</annotation></semantics></math>
+de l’original passa a la posició
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(j, i)</annotation></semantics></math>
+de la transposada.</p>
+<p>Fes la funció següent:</p>
+<pre><code>/**
+ * @brief Calcula la transposada d&#39;una MatriuEsparsa.
+ *
+ * @param S MatriuEsparsa de S.files.size() files i S.ncols columnes.
+ *
+ * @pre S és una MatriuEsparsa vàlida. Les posicions de les caselles van de 0 a S.ncols-1.
+ * @post Retorna una nova MatriuEsparsa T amb T.ncols == S.files.size() i
+ *       T.files.size() == S.ncols, on T.files[j] conté les caselles
+ *       {i, S.files[i][j].valor} de S, ordenades per columna ascendentment.
+ */
+MatriuEsparsa matriu_esparsa_transposa(const MatriuEsparsa&amp; S);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal, amb la
+entrada/sortida feta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>matrius.hh</code></td>
+<td style="text-align: left;">els tipus <code>Casella</code> i
+<code>MatriuEsparsa</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code>
+còmodament</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">carpeta per compilar i depurar amb
+VSCode</td>
+</tr>
+</tbody>
+</table>
+<p>Cal enviar únicament la implementació de la funció
+<code>matriu_esparsa_transposa</code>, incloent-hi l’include de
+<code>matrius.hh</code>. No cal enviar el <code>main</code>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La primera línia conté dos enters
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>≤</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">0 \leq n, m \leq 1000</annotation></semantics></math>),
+el nombre de files i columnes de la matriu esparsa d’entrada. A
+continuació hi ha
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+línies, cadascuna amb les caselles no nul·les de la fila com a parelles
+<code>(col,val)</code> separades per espais, seguides d’un punt
+<code>.</code>. Les files sense elements no nuls es representen com
+<code>.</code>.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La matriu esparsa transposada en el mateix format que l’entrada: la
+primera línia conté les dimensions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m \times n</annotation></semantics></math>
+de la transposada, seguida de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+línies amb les caselles no nul·les de cada fila, seguides d’un punt
+<code>.</code>.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-02-25T09:47:57.694Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

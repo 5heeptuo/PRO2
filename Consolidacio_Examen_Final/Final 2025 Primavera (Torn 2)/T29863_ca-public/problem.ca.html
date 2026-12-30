@@ -1,0 +1,85 @@
+<h1 id="partir-una-llista-en-dos">Partir una llista en dos</h1>
+<p>Afegeix un <strong>mètode públic</strong> a la classe
+<code>List&lt;T&gt;</code> que donat un valor <code>x</code>, de tipus
+<code>T</code>, trobi el node de la llista amb aquest valor i divideixi
+la llista en dos parts per la posició d’<code>x</code>. Més
+concretament, la partició de la llista
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+dóna lloc a la pròpia llista
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+modificada, i una nova llista
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+de manera que, un cop feta la partició,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+contindrà la primera meitat, és a dir, els valors des del principi fins
+la posició just abans de <code>x</code>; i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+rebrà la segona meitat, desde <code>x</code> fins al final. Si
+<code>x</code> apareix més d’una vegada a la llista, cal prendre com a
+punt de tall la posició de la primera aparició de <code>x</code>. Si
+<code>x</code> no apareix, no cal fer res.</p>
+<p>La capçalera és la següent:</p>
+<pre><code>/**
+ * @brief Parteix la llista en dos en el punt on es troba el
+ *        primer node amb valor `x`. La llista original manté els
+ *        valors des del principi fins a `x` (no inclòs), i `M`
+ *        rebrà els valors desde `x` fins al final. Si `x` no
+ *        apareix a la llista, no es modifica la llista i tampoc 
+ *        `M`.
+ *
+ * @pre   `M` es una altra llista, buida.
+ *
+ * @post  Si la llista (p.i.) no conté el valor `x` la llista 
+ *        no ha canviat. Si la llista conté `x`, s&#39;han traspassat 
+ *        a `M` els elements a partir del primer `x` trobat.
+ */
+void split(const T&amp; x, List&amp; M);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Per poder avaluar l’ús de punters, <em>no feu servir altres mètodes,
+ni públics ni privats,</em> de la classe per resoldre el problema,
+accediu sempre als membres privats directament.</p>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>list.hh</code></td>
+<td style="text-align: left;">la classe <code>List&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal (gestiona l’entrada
+i sortida)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code> al
+terminal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per compilar i debuggar amb F5</td>
+</tr>
+</tbody>
+</table>
+<p>Per entregar només cal <strong>enviar el fitxer <code>list.hh</code>
+modificat.</strong></p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p><em>De l’entrada se n’encarrega ja el programa principal.</em>
+L’entrada està formada per diferents cassos seguits. Cada cas té dues
+línies, a on la primera conté una llista en el format
+<code>{e1, e2, ..., eN}</code> (a on l’element de més a l’esquerra és el
+<em>front</em> i el de més a la dreta el <em>back</em>), i la segona
+línia indica quin és el valor <code>x</code> a esborrar de la llista.
+Els cassos se separen per una línia buida.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p><em>De la sortida també se n’encarrega el programa principal.</em> La
+sortida mostra les dues cues <code>q</code> i <code>p</code>, cada una
+en una línia, un cop cridat el mètode <code>split</code> amb la llista
+d’entrada. També se separen els resultats dels diferents cassos amb una
+línia buida.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Mª Lluïsa Bonet i Pau Fernández</p>
+<p><span>Generació:</span> 2026-01-27T18:48:58.889Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

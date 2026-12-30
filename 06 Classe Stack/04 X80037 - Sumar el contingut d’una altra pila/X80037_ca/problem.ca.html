@@ -1,0 +1,57 @@
+<h1 id="mètode-per-a-sumar-el-contingut-que-ve-duna-altra-pila">Mètode
+per a sumar el contingut que ve d’una altra pila</h1>
+<p>Implementeu un nou mètode de la classe Stack que rebi una altra pila
+del mateix tipus com a paràmetre i modifiqui tots els elements de la
+pila implícita a base de sumar els elements corresponents de l’altra
+pila. Òbviament, aquest mètode només serà útil quan instanciem la classe
+Stack amb un tipus per al qual estigui definida la operació suma.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>stack.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Stack</code></span>. Haureu de buscar dins
+<span><code>stack.hh</code></span> la part:</p>
+<pre><code>// Pre:
+// Post: A l&#39;element del top de la pila implícita se li ha sumat
+//       l&#39;element del top de s,
+//       al segon element des del top de la pila implícita se li ha sumat
+//       el segon element des del top de s, i així successivament.
+//       Si la pila implícita era més llarga que s,
+//       llavors aquells elements extres no han canviat.
+//       Si s era més llarga que la pila implícita, llavors aquells elements
+//       extres de s han estat ignorats.
+// Descomenteu les següents dues linies i implementeu la funció:
+// void operator+=(const Stack&lt;T&gt; &amp;s) {
+// }</code></pre>
+<p>Haureu de descomentar les dues línies que s’indiquen i implementar
+aquest mètode. No toqueu la resta de la implementació de la classe,
+excepte si, per algun motiu, considereu que necessiteu afegir algun
+mètode auxiliar a la part privada.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>stack.hh</code></span>.
+Només cal que pugeu <span><code>stack.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus. En totes elles, ’id’ i ’id2’ són strings que identifiquen piles
+sobre les quals s’apliquen el mètodes. S’assumeix que totes les piles
+usades estaran buides inicialment:</p>
+<pre><code>id.push x (x és un enter)
+id.pop
+&lt;&lt; id
+id += id2</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop sobre
+pila buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe pila.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció
+<span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mo>&lt;</mo></mrow><annotation encoding="application/x-tex">&lt;&lt;</annotation></semantics></math><code> id</code></span>,
+s’escriurà el contingut actual de la pila identificada per
+<span><code>id</code></span>. El programa que us oferim ja fa això.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO1</p>
+<p><span>Generació:</span> 2026-01-27T18:55:54.476Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

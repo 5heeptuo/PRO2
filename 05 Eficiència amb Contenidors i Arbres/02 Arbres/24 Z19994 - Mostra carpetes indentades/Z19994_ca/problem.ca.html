@@ -1,0 +1,81 @@
+<h1 id="mostra-carpetes-indentades">Mostra carpetes indentades</h1>
+<p>Un ‘Tree&lt;string&gt;‘ ens permet representar una jerarquia de
+carpetes. Cada node és una carpeta, i les fulles són o bé fitxers, o
+carpetes buides. Per exemple, l’estructura de carpetes del codi públic
+d’aquest mateix problema és aquesta:</p>
+<pre><code>public
+|-- .vscode
+|   |-- launch.json
+|   &#39;-- tasks.json
+|-- main.cc
+|-- Makefile
+|-- tree.hh
+&#39;-- tree-io.hh</code></pre>
+<p>Implementa la funció amb la següent capçalera:</p>
+<pre><code>/**
+ * @brief Mostra un arbre de carpetes i fitxers a la sortida en format 
+ * indentat
+ *
+ * Per exemple:
+ * ```
+ * problema
+ *     codi_font
+ *         main.cc
+ *         Makefile
+ *     jocs_de_prova
+ *         publics
+ *             sample-1.inp
+ *         privats
+ *
+ * ```
+ *
+ * Cal notar que la última línia és buida per poder veure la separació 
+ * amb altres arbres de carpetes
+ *
+ * @param t Un arbre que representa una jerarquia de carpetes i fitxers.
+ * @param indent_size Número d&#39;espais d&#39;indentació per a cada nivell.
+ *
+ * @pre `indent_size` &gt; 0.
+ * @post S&#39;ha mostrat per la sortida estàndard l&#39;arbre `t` amb un nivell
+ * d&#39;indentació d&#39;`indent_size` espais per a cada nivell de profunditat.
+ */
+void print_folders(Tree&lt;string&gt; t, int indent_size);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>tree.hh</code></td>
+<td style="text-align: left;">la classe <code>Tree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de
+<code>Tree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal</td>
+</tr>
+</tbody>
+</table>
+<p>També hi ha un <code>Makefile</code> i el directori
+<code>.vscode</code> que té la configuració per compilar i depurar amb
+VSCode.</p>
+<p>Cal implementar <code>print_folders</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar, i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Cada cas consisteix en un enter que és el nivell d’intendació
+desitjat, seguit d’una representació textual d’un arbre de carpetes.
+(Aquesta lectura ja la fa el programa principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida és el resultat de cridar l’acció
+<code>print_folders</code> per a cada carpeta. (Això també ho fa el
+programa principal.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:37:46.176Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

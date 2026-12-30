@@ -1,0 +1,72 @@
+<h1 id="concatena-els-valors-dun-arbre-binari-de-strings">Concatena els
+valors d’un arbre binari de strings</h1>
+<p>Si recorrem un <code>BinTree&lt;string&gt;</code> com el següent</p>
+<pre><code>:root:
+|-- left
+&#39;-- right</code></pre>
+<p>en <strong>inordre</strong>, obtenim la seqüència <code>left</code>,
+<code>:root:</code>, <code>right</code>. Si concatenem aquests
+<code>string</code>s el resultat seria:
+<code>left:root:right</code>.</p>
+<p>Implementa la funció <code>tree_join</code>, que fa aquesta operació
+en un <code>BinTree&lt;string&gt;</code> qualsevol:</p>
+<pre><code>/**
+ * @brief Concatena els valors d&#39;un arbre binari de `string`s en inordre
+ * 
+ * @param t Un arbre binari de `string`s
+ * @returns El resultat de la concatenació
+ */
+string tree_join(BinTree&lt;string&gt; t);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal, amb la
+entrada/sortida feta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree.hh</code></td>
+<td style="text-align: left;">la classe
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-inline.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida &quot;inline&quot; de
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code>
+còmodament</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">carpeta per compilar i debuggar amb
+VSCode</td>
+</tr>
+</tbody>
+</table>
+<p>Cal implementar <code>tree_join</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar, i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada comença amb &quot;visual&quot; o &quot;inline&quot; per indicar el format dels
+arbres d’entrada. Després ve una seqüència d’arbres en el format
+indicat. (D’això s’encarrega el programa principal).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida són els <code>string</code>s resultants de cridar la
+funció <code>tree_join</code>, un resultat per línia. (D’això també
+s’encarrega el programa principal.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:37:19.300Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

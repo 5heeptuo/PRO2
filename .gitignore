@@ -1,0 +1,19 @@
+# C++ 编译文件
+*.exe
+*.o
+*.obj
+*.out
+*.dSYM/
+program
+main
+a.out
+
+# VS Code 配置
+.vscode/
+
+# 系统文件
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.lnk

@@ -1,0 +1,77 @@
+<h1 id="imprimir-expressions">Imprimir expressions</h1>
+<p>En aquest exercici considerarem arbres que representen expressions
+sobre els operadors <code>+</code>, <code>-</code>, <code>*</code>, i
+sobre operands que són nombres naturals. Per exemple, el següent
+arbre</p>
+<pre><code>*
+|-- -
+|   |-- 7
+|   |-- 1
+|   |-- 5
+|   &#39;-- 2
+&#39;-- +
+    |-- 7
+    |-- 3
+    &#39;-- 8</code></pre>
+<p>representa l’expressió
+<code>((7 - 1 - 5 - 2) * (7 + 3 + 8))</code>.</p>
+<p>Tots els nodes de l’arbre que són fulles contenen un valor natural, i
+els nodes amb fills sempre en tenen almenys 2 i el seu valor és sempre
+un operador. No hi ha subarbres buits.</p>
+<p>Implementeu, doncs, la funció següent:</p>
+<pre><code>/**
+ * @brief Transforma una expressió en la seva representació com a `string`.
+ *
+ * Una expressió està formada per operadors (`+`, `*` i `-`), i
+ * operands (naturals), que són nodes d&#39;un arbre. Els operadors tenen dos
+ * fills o més, i els operands són fulles (no tenen fills).
+ *
+ * L&#39;expressió representada com a `string` és de la següent manera. Per a
+ * operands: cal retornar l&#39;operand mateix. Per a operadors, cal retornar
+ * els fills de l&#39;operador, separats per l&#39;operador, amb un espai entre
+ * operands i operadors, i tot el conjunt sempre entre parèntesis.
+ *
+ * @pre L&#39;arbre representa una expressió ben formada
+ *
+ * @param t L&#39;arbre que representa l&#39;expressió.
+ * @returns La representació com a `string` de `t`
+ */
+string expression_to_string(Tree&lt;string&gt; t);  </code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>tree.hh</code></td>
+<td style="text-align: left;">la classe <code>Tree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de
+<code>Tree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal</td>
+</tr>
+</tbody>
+</table>
+<p>També hi ha un <code>Makefile</code> i el directori
+<code>.vscode</code> que té la configuració per compilar i depurar amb
+VSCode.</p>
+<p>Cal implementar <code>expression_to_string</code> en un
+<strong>fitxer <code>.cc</code> nou</strong>, compilar, i finalment
+<strong>enviar només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Cada cas consisteix en una representació textual d’una expressió del
+tipus definit. (Aquesta lectura ja la fa el programa principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida és el resultat de transformar l’expressió
+a la seva representació textual, amb cada resultat en una línia
+separada. (Això també ho fa el programa principal.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-04-02T17:47:35.343Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

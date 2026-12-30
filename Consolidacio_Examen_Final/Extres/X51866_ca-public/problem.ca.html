@@ -1,0 +1,179 @@
+<h1 id="i-amb-rebot-a-la-classe-list">++ i – amb rebot a la classe
+List</h1>
+<p>Típicament, l’operador <span><code>++</code></span> dels iteradors de
+la classe List els desplaça una unitat cap al end de la llista, i
+l’operador <span><code>–</code></span> dels iteradors de la classe List
+els desplaça una unitat cap al begin de la llista. A més a més, executar
+<span><code>++</code></span> sobre un iterador que es troba al end de la
+llista produeix error d’execució, i executar <span><code>–</code></span>
+sobre un iterador que es troba al begin de la llista també produeix
+error d’execució.</p>
+<p>En aquest exercici modificarem la classe List de manera que els
+errors d’execució abans esmentats ja no es produiran. En canvi, es
+produirà un intercanvi en la direcció de moviment dels operadors
+<span><code>++</code></span> i <span><code>–</code></span> (efecte
+rebot). Per exemple, si creem un iterador nou, el col.loquem al end de
+la llista, i executem <span><code>++</code></span> sobre ell, no hi
+haurà error d’execució, l’iterador no es mourà, i a partir d’aquell
+moment l’operador <span><code>++</code></span> sobre ell l’anirà
+desplaçant cap al begin de la llista, i l’operador
+<span><code>–</code></span> el desplaçarà cap al end de la llista.</p>
+<p>Fixeu-vos en el següent exemple de programa i el seu comportament
+descrit en els seus comentaris.</p>
+<pre><code>List&lt;string&gt; l;                        // l:
+l.push_back(&quot;a&quot;);                      // l: a
+l.push_back(&quot;b&quot;);                      // l: a,b
+l.push_back(&quot;c&quot;);                      // l: a,b,c
+List&lt;string&gt;::iterator it = l.begin(); // l: (a),b,c
+it++;                                  // l: a,(b),c
+it++;                                  // l: a,b,(c)
+it--;                                  // l: a,(b),c
+it++;                                  // l: a,b,(c)
+it++;                                  // l: a,b,c,()
+it++;                                  // l: a,b,c,()
+it++;                                  // l: a,b,(c)
+it++;                                  // l: a,(b),c
+it--;                                  // l: a,b,(c)
+it++;                                  // l: a,(b),c
+it++;                                  // l: (a),b,c
+it++;                                  // l: (a),b,c
+it++;                                  // l: a,(b),c
+it--;                                  // l: (a),b,c
+it--;                                  // l: (a),b,c
+it--;                                  // l: a,(b),c
+it--;                                  // l: a,b,(c)
+it++;                                  // l: a,(b),c
+it--;                                  // l: a,b,(c)
+it--;                                  // l: a,b,c,()
+it--;                                  // l: a,b,c,()
+it++;                                  // l: a,b,c,()
+it--;                                  // l: a,b,(c)</code></pre>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>list.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>List</code></span>. Caldrà que modifiqueu la
+classe <span><code>List</code></span> per a poder recordar quina és la
+direcció actual de desplaçament d’un iterador donat, i reimplementeu els
+operadors <span><code>++</code></span> i <span><code>–</code></span>
+convenientment. Més específicament, haureu de buscar les següents línies
+i fer els afegits i modificacions que s’hi indiquen:</p>
+<pre><code>  ...
+  
+  // Iterators mutables
+  class iterator {
+    friend class List;
+    private:
+      List *plist;
+      Item *pitem;
+      // Add an attribute to remember the orientation of the iterator:
+      // ...    
+      
+      // You can add new private methods if you wish.
+      
+    public:
+
+    iterator() {
+        // Initialise the orientation of the iterator
+        // ...
+    }
+    
+    // Adapt this function so that no error occurs and the orientation of the iterator
+    // is taken into account and updated accordingly.
+    // Preincrement
+    iterator operator++()
+    /* Pre: el p.i apunta a un element E de la llista,
+       que no és el end() */
+    /* Post: el p.i apunta a l&#39;element següent a E 
+       el resultat és el p.i. */
+    {
+      if (pitem == &amp;(plist-&gt;itemsup)) {
+        cerr &lt;&lt; &quot;Error: ++ on iterator at the end of list&quot; &lt;&lt; endl;
+        exit(1);
+      }
+      pitem = pitem-&gt;next;
+      return *this;
+    }
+
+	...
+
+    // Adapt this function so that no error occurs and the orientation of the iterator
+    // is taken into account and updated accordingly.
+    // Predecrement
+    iterator operator--()
+    /* Pre: el p.i apunta a un element E de la llista que
+       no és el begin() */
+    /* Post: el p.i apunta a l&#39;element anterior a E,
+       el resultat és el p.i. */
+    {
+      if (pitem == plist-&gt;iteminf.next) {
+       cerr &lt;&lt; &quot;Error: -- on iterator at the beginning of list&quot; &lt;&lt; endl;
+       exit(1);
+      }
+      pitem = pitem-&gt;prev;
+      return *this;
+    }
+
+	...</code></pre>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>list.hh</code></span>.
+Només cal que pugeu <span><code>list.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa té una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre la llista i dos iteradors que se
+suposen situats inicialment al principi (i final) de la llista:</p>
+<pre><code>push_front s (s és string)
+push_back s (s és string)
+pop_front
+pop_back
+it1 = begin
+it1 = end
+it1 = erase it1
+it1++
+it1--
+++it1
+--it1
+*it1 = s (s és string)
+insert it1 s (s és string)
+cout &lt;&lt; *it1
+it2 = begin
+it2 = end
+it2 = erase it2
+it2++
+it2--
+++it2
+--it2
+*it2 = x (x és string)
+insert it2 x (x és string)
+cout &lt;&lt; *it2
+cout &lt;&lt; l</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta, és a dir, que no
+es produeixen errors d’execució si s’apliquen correctament sobre una
+llista i dos iteradors amb les condicions abans esmentades.</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe list.
+Només cal que implementeu el mètode <span><code>sum</code></span> abans
+esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>cout &lt;&lt; *it1</code></span> o
+<span><code>cout &lt;&lt; *it2</code></span> s’escriurà el contingut
+apuntat per l’iterador <span><code>it1</code></span> o
+<span><code>it2</code></span>, respectivament. Per a cada instrucció
+<span><code>cout &lt;&lt; l</code></span> s’escriurà el contingut de
+tota la llista. El programa que us oferim ja fa això. Només cal que feu
+els canvis abans esmentats.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució lenta una que és correcta i capaç de superar
+els jocs de proves públics. Entenem com a solució ràpida una que és
+correcta i capaç de superar els jocs de proves públics i privats.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:53:08.450Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

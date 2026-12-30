@@ -1,0 +1,99 @@
+<h1 id="pàgina-html-correcta">Pàgina HTML correcta</h1>
+<p><em>Aquest problema està basat en el problema &quot;Anti Cross-Site
+Scripting&quot; del D1, a on es definia una pàgina HTML com a una seqüència
+de tags i paraules. El text original de la definició es troba al final
+d’aquest enunciat.</em></p>
+<p>Es vol determinar si una seqüència de paraules és una <strong>pàgina
+HTML correcta</strong>. A més de la correspondència entre els tags,
+volem ser més fidels a l’estàndar HTML i aplicar dues condiciones
+noves:</p>
+<ul>
+<li><p>Que hi hagi un sol <em>tag</em> <code>&lt;html&gt;</code> que
+engloba tots els altres.</p></li>
+<li><p>Que la seqüència no estigui formada per dues o més seqüències
+HTML correctes concatenades, com ara
+<code>&lt;html&gt; A &lt;/html&gt; &lt;html&gt; B &lt;/html&gt;</code></p></li>
+</ul>
+<p>Així doncs, fes la funció:</p>
+<pre><code>/**
+ * @brief Determina si una seqüència de paraules és una pàgina 
+ *        HTML correcta
+ * 
+ * @param  in  Un `stream` d&#39;entrada d&#39;on llegir les paraules
+ *             (S&#39;utilitza igual que `cin`)
+ *
+ * @returns `true` si la seqüència és una pàgina HTML correcta, 
+ *          `false` altrament.
+ */
+bool is_correct_html(istream&amp; in);</code></pre>
+<p><strong>Avís</strong>: és molt important llegir les paraules del
+paràmetre <strong><code>in</code></strong> en comptes de
+<code>cin</code>. Es dóna un exemple comentat en el fitxer
+<code>main.cc</code>.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal, amb la
+entrada/sortida feta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>html_elem.cc</code></td>
+<td style="text-align: left;">un mòdul d’utilitats (el mateix que al
+D1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code>
+còmodament</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">carpeta per compilar i debuggar amb
+VSCode</td>
+</tr>
+</tbody>
+</table>
+<p>Cal implementar <code>is_correct_hml</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar, i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Vàries seqüències d’HTML, amb tags i text. Cada seqüència ocupa una
+línia de text diferent. (La lectura línia per línia ja la fa el programa
+principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada seqüència, la paraula &quot;HTML&quot; si és una pàgina HTML
+correcta, o bé &quot;text&quot; si és un simple text. (De l’escriptura ja se
+n’ocupa el programa principal utilitzant el valor retornat per
+<code>is_correct_html</code>)</p>
+<p><strong>Característiques d’una pàgina HTML (del problema &quot;Anti
+Cross-Site Scripting&quot;)</strong></p>
+<p>Una seqüència HTML està formada per paraules de dos tipus: paraules
+que són <em>tags</em> d’HTML, i paraules que no ho són.</p>
+<p>Els <em>tags</em> HTML sempre tenen un <code>nom</code> delimitat per
+&quot;<code>&lt;</code>&quot; i &quot;<code>&gt;</code>&quot; i tenen dues versions:
+d’<strong>obrir</strong> (<code>&lt;nom&gt;</code>) i de
+<strong>tancar</strong> (<code>&lt;/nom&gt;</code>). Noteu que els de
+tancar tenen una barra (<code>/</code>) com a segon caràcter. Es pot
+pensar que una parella de <em>tags</em> d’obrir i tancar són com dos
+&quot;parèntesis&quot; d’obrir i tancar, però <strong>amb nom</strong>, de tal
+manera que els podem distingir entre ells. Per exemple, l’equivalent a
+&quot;<code>&lt;a&gt;&lt;b&gt;&lt;/b&gt;&lt;/a&gt;</code>&quot; seria
+&quot;<code>(())</code>&quot;, però en el cas dels <em>tags</em> podem distingir
+entre <code>a</code> i <code>b</code>.</p>
+<p>Les paraules d’entrada formen una pàgina HTML correcta quan tots els
+<em>tags</em> d’obrir tenen un <em>tag</em> de tancar corresponent, tal
+com passa amb els parèntesis en una expressió ben parentitzada, però
+aquest cop amb <strong>correspondència de nom</strong>. Per exemple, les
+seqüències següents, una per línia, són pàgines HTML correctes:</p>
+<pre><code>&lt;html&gt; &lt;head&gt; &lt;/head&gt; &lt;body&gt; &lt;/body&gt; &lt;/html&gt;
+&lt;html&gt; &lt;head&gt; &lt;t&gt; &lt;/t&gt; &lt;/head&gt; &lt;body&gt; &lt;a&gt; &lt;/a&gt; &lt;/body&gt; &lt;/html&gt;
+&lt;html&gt; &lt;p&gt; &lt;span&gt; &lt;/span&gt; &lt;/p&gt; &lt;ul&gt; &lt;li&gt; &lt;/li&gt; &lt;/ul&gt; &lt;/html&gt;</code></pre>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:36:51.427Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

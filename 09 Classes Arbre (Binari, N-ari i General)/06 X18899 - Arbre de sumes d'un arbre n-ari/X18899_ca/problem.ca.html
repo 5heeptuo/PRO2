@@ -1,0 +1,36 @@
+<h1 id="arbre-de-sumes-dun-arbre-n-ari">Arbre de sumes d’un arbre
+n-ari</h1>
+<p>Afegiu una operació pública a la classe genèrica <em>ArbreNari</em>
+vista a teoria que calculi <em>l’arbre suma</em> de l’arbre d’entrada.
+Feu servir la següent especificació:</p>
+<pre><code>void arbsuma(ArbreNari&amp; asum) const
+/* Pre: cert */
+/* Post: asum és un arbre amb la mateixa estructura que el p.i.
+         i cada node és la suma del node corresponent al p.i
+         i tots els seus descendents al p.i. */</code></pre>
+<p>Un exemple per un arbre 3-ari</p>
+<pre><code>    a =       5           arbre de sumes d&#39;a =       31
+            / | \                                  /  |  \
+          7   1   3                              10   1   15
+        /  \      | \                           /   \     | \ 
+       2    1     8  4                         2     1    8  4</code></pre>
+<p>No utilitzeu cap de les operacions primitives dels arbres n-aris,
+accediu directament als atributs de la classe <em>ArbreNari</em>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada és un arbre n-ari, que serà llegit en preordre, en el
+paràmetre implícit.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és l’arbre suma de l’arbre d’entrada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Només s’ha d’enviar un fitxer anomenat <em>program.hh</em>, que no ha
+de fer cap <em>cout</em>, que contingui la funció amb la capçalera de
+l’enunciat i qualsevol altra funció auxiliar que cregueu convenient,
+sense la funció <em>main</em> i sense posar-hi cap <em>include</em>. A
+l’apartat <em>Public files</em> trobareu els fitxers que us calen per
+construir la vostra solució.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> María Teresa Abad (adaptadora)</p>
+<p><span>Generació:</span> 2026-01-27T18:51:27.128Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

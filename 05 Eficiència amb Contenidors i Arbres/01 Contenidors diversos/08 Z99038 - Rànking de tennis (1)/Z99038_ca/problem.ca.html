@@ -1,0 +1,46 @@
+<h1 id="rànking-de-tennis-1">Rànking de tennis (1)</h1>
+<p>En el tennis professional, les classificacions de l’ATP i la WTA
+ordenen els jugadors i jugadores pels punts acumulats durant la
+temporada. Cada torneig atorga una certa quantitat de punts als
+participants, i la classificació es calcula sumant tots els punts
+guanyats (o restant els perduts) al llarg de l’any.</p>
+<p>Feu un programa que, donada una llista de jugadors i una seqüència
+d’actualitzacions de punts, mostri la classificació final ordenada de
+més a menys punts.</p>
+<p>Per facilitar la lectura de l’entrada, es disposa d’una funció
+<code>llegeix_jugador</code> al fitxer <code>main.cc</code>
+descarregable, que llegeix una línia de la primera part de l’entrada i
+retorna el codi i el nom del jugador:</p>
+<pre><code>// Llegeix un jugador de l&#39;entrada.
+// Retorna cert si s&#39;ha llegit correctament, fals si s&#39;ha arribat a &quot;---&quot;.
+bool llegeix_jugador(string&amp; codi, string&amp; nom);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>En aquest problema el centre d’interès és l’eficiència. Cal trobar
+una forma intel·ligent d’emmagatzemar els jugadors per poder actualitzar
+els seus punts sense fer cerques innecessàries.</p>
+<p>Com que el problema és de tipus <code>G++17</code>, cal enviar un sol
+fitxer <code>.cc</code> amb tot el programa. Es pot fer servir el
+<code>main.cc</code> proporcionat com a base.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada té dues parts, separades per una línia amb
+<code>---</code>.</p>
+<p>La primera part conté la llista de jugadors, un per línia. Cada línia
+té un codi de 6 caràcters (lletres majúscules i dígits), seguit d’un
+espai i el nom del jugador (que pot contenir espais) fins al final de
+línia.</p>
+<p>La segona part conté una seqüència de parelles <em>codi punts</em>,
+una per línia, on <em>codi</em> és el codi d’un jugador de la primera
+part i <em>punts</em> és un enter amb signe (<code>+N</code> o
+<code>-N</code>) que indica els punts guanyats o perduts. La seqüència
+acaba amb fi d’entrada.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La classificació final, amb un jugador per línia, en format:</p>
+<pre><code>posició. Nom del Jugador - punts</code></pre>
+<p>ordenada de més a menys punts. Si un grup de jugadors té els mateixos
+punts, s’ordenen per nom. La posició comença en 1.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:36:20.496Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

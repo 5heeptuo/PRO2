@@ -1,0 +1,70 @@
+<h1 id="mou-a-linici-a-una-llista">Mou a l’inici a una llista</h1>
+<p>Implementeu un nou mètode de la classe <code>List</code> per a moure
+el contingut apuntat per un iterador a l’inici de la llista. En cas que
+l’iterador ja apunti al primer element de la llista, llavors el mètode
+no farà res. D’entre els fitxers que s’adjunten en aquest exercici,
+trobareu <code>list.hh</code>, a on hi ha una implementació de la classe
+genèrica List.</p>
+<pre><code>/**
+ * @pre  &#39;it&#39; apunta a algún elemento de la lista implícita no vacía.
+ *
+ * @post &#39;it&#39; continua apuntando al mismo elemento, el cual ha sido movido 
+ *       al inicio de la llista. No se ha reservado ni liberado memoria. 
+ *       En el caso en que el elemento apuntado por &#39;it&#39; ya fuese el 
+ *       primero, nada ha cambiado.
+ */
+void moveToBeginning(iterator &amp;it)</code></pre>
+<p>(Trobareu la declaració de <code>moveToBeginning</code> al final del
+fitxer <code>list.hh</code>, que és bastant llarg.)</p>
+<p>No modifiqueu la resta de la implementació de la classe
+<code>List</code>, excepte si, per algun motiu, considereu que
+necessiteu afegir algun mètode auxiliar a la part privada. D’entre els
+fitxers que s’adjunten a l’exercici també hi ha <code>main.cc</code>
+(programa principal), que podeu compilar.</p>
+<p>Els fitxers públics (icona del gatet) inclouen un <code>.tar</code>
+amb <code>main.cc</code>, <code>list.hh</code> i un
+<code>Makefile</code>. També s’inclou una còpia dels jocs de prova
+públics per comoditat. A la carpeta on es descomprimeixin es pot:
+compilar amb &quot;<code>make</code>&quot;; i testar amb
+&quot;<code>make test</code>&quot;.</p>
+<p>El <code>main.cc</code> ja s’encarrega de llegir l’entrada, processar
+les comandes i produir la sortida. Per entregar, només cal pujar al
+Jutge el vostre fitxer <code>list.hh</code> modificat.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una llista que inicialment està buida
+i un iterador que està situat inicialment al principi (i final)
+d’aquesta llista:</p>
+<pre><code>push_front s     // s és un string
+push_back s      // s és un string
+pop_front
+pop_back
+it++
+it--
+*it
+moveToBeginning  // el mètode que heu d&#39;implementar
+print_list       // mostra la llista sencera a la sortida</code></pre>
+<p>Es pot suposar que la seqüència d’entrada serà correcta (és a dir:
+sense <code>pop_front</code> ni <code>pop_back</code> sobre llista
+buida, ni <code>*it</code> ni <code>moveToBeginning</code> tenint
+<code>it</code> situat a l’<code>end</code> de la llista; tampoc hi
+haurà <code>pop_front</code> just quan l’iterador estigui apuntant al
+primer element de la llista, ni hi haurà <code>pop_back</code> just quan
+l’iterador estigui apuntant a l’últim element de la llista; tingueu en
+compte que l’últim element de la llista no és l’<code>end</code> de la
+llista).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe
+<code>List</code>. Només cal que implementeu el mètode abans
+esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>El programa principal ja s’encarrega de produir la sortida: per a
+cada instrucció <code>*it</code>, escriu el contingut apuntat per
+l’iterador; i per a cada instrucció <code>print_list</code> es mostra el
+contingut de tota la llista.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:49:33.911Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

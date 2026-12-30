@@ -1,0 +1,48 @@
+<h1 id="ordenació-per-selecció-amb-iteradors">Ordenació per Selecció amb
+Iteradors</h1>
+<p>L’algorisme d’<strong>ordenació per selecció</strong> consisteix en,
+de forma iterativa, trobar l’element mínim de la part no ordenada i
+col·locar-lo al principi d’aquesta part. Concretament:</p>
+<ol>
+<li><p>Es busca l’element mínim del rang <code>[begin, end)</code> i
+s’intercanvia amb l’element apuntat per <code>begin</code>.</p></li>
+<li><p>Seguidament, es busca el mínim del rang que va des del següent a
+<code>begin</code> fins a <code>end</code>, i s’intercanvia amb el segon
+element.</p></li>
+<li><p>Es repeteix fins que queda un sol element per processar.</p></li>
+</ol>
+<p>Fes una funció amb la capçalera</p>
+<pre><code>/**
+ * @brief Ordena un rang d&#39;una llista usant selecció.
+ *
+ * @param begin Iterador al principi del rang.
+ * @param end Iterador al final del rang (no inclòs).
+ * @pre begin i end delimiten un rang vàlid d&#39;una llista.
+ * @post El rang [begin, end) queda ordenat ascendentment.
+ */
+void ordenacio_seleccio(list&lt;int&gt;::iterator begin,
+                        list&lt;int&gt;::iterator end);</code></pre>
+<p>que ordeni el rang <code>[begin, end)</code> d’una llista d’enters
+usant l’algorisme d’ordenació per selecció.</p>
+<p>Per exemple, si la llista conté <code>5 3 1 4 2</code>, després de
+cridar la funció la llista ha de contenir <code>1 2 3 4 5</code>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada consisteix en una seqüència d’enters separats per espais,
+que es llegeix fins al final de l’entrada.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és una línia amb els elements de la llista ordenada
+ascendentment, separats per espais.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Als fitxers públics (icona del gatet) trobaràs: <code>main.cc</code>
+(el programa principal, amb l’entrada/sortida feta),
+<code>ordenacio.cc</code> (a on has d’implementar la funció) i un
+<code>Makefile</code>.</p>
+<p>Has d’implementar <code>ordenacio_seleccio</code> al fitxer
+<code>ordenacio.cc</code> i enviar <strong>només</strong> aquest
+fitxer.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-02-25T09:47:20.662Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

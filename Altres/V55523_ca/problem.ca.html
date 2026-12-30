@@ -1,0 +1,35 @@
+<h1 id="llistes-iguals-circularment">Llistes iguals circularment</h1>
+<p>Donades dues llistes d’enters, volem saber si una és igual
+circularment a l’altra. És a dir, si es pot obtenir una llista a partir
+de l’altra rotant els seus elements.</p>
+<p>Per exemple:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">l_1 = [1, 2, 3]</annotation></semantics></math>
+és igual circularment a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>l</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">l_2 = [3, 1, 2]</annotation></semantics></math>,
+perquè en posar el 3 de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mn>2</mn></msub><annotation encoding="application/x-tex">l_2</annotation></semantics></math>
+al final, obtenim
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mn>1</mn></msub><annotation encoding="application/x-tex">l_1</annotation></semantics></math>.
+Un altre exemple:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2, 7, 1, 0]</annotation></semantics></math>
+no és igual a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0, 1, 7, 2]</annotation></semantics></math>.
+Un cas especial és que considerarem que dues llistes buides són iguals
+circularment.</p>
+<p>L’exercici és implementar la funció següent:</p>
+<pre><code>/**
+ * @pre  cert
+ * @post es retorna cert si l1 i l2 són iguals circularment, 
+ *       fals en cas contrari.
+ */
+bool circularly_equal(const list&lt;int&gt;&amp; l1, const list&lt;int&gt;&amp; l2)</code></pre>
+<p>Només cal enviar aquesta funció.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Envieu un fitxer només amb la funció, si envieu amb el
+<code>main</code> dóna CE.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-03-25T11:54:15.006Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

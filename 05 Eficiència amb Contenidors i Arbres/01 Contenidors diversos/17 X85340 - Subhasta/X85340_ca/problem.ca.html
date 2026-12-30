@@ -1,0 +1,63 @@
+<h1 id="subhasta">Subhasta</h1>
+<p>En una subhasta, els postors van fent ofertes per un objecte. El
+subhastador anuncia cada cop que algú supera la millor oferta fins al
+moment. Els postors també es poden retirar de la subhasta.</p>
+<p>Escriu un programa que simuli una subhasta. L’entrada comença amb un
+enter, el <em>preu mínim</em> de sortida. Després ve una seqüència
+d’events de dos tipus:</p>
+<ul>
+<li><p><code>oferta &lt;nom&gt; &lt;quantitat&gt;</code>: el postor
+<code>&lt;nom&gt;</code> fa una oferta de <code>&lt;quantitat&gt;</code>
+euros.</p></li>
+<li><p><code>retira &lt;nom&gt;</code>: el postor
+<code>&lt;nom&gt;</code> es retira de la subhasta.</p></li>
+</ul>
+<p>Després de cada event, si la millor oferta ha canviat, cal
+escriure:</p>
+<pre><code>millor oferta: &lt;quantitat&gt; (&lt;nom&gt;)</code></pre>
+<p>Si no ha canviat, no s’escriu res.</p>
+<p>La millor oferta inicial és el preu mínim de sortida. Quan una oferta
+no supera estrictament l’actual millor oferta, s’ignora completament (no
+es tindrà en compte encara que les ofertes superiors es vagin
+retirant).</p>
+<p>Cal ignorar també les situacions següents (no produeixen cap sortida
+ni efecte):</p>
+<ul>
+<li><p>Una oferta d’algú que ja s’ha retirat.</p></li>
+<li><p>Una retirada d’algú que ja s’havia retirat.</p></li>
+</ul>
+<p>Un cop un postor es retira, no pot tornar a participar.</p>
+<p>Al final de tots els events, cal escriure el guanyador:</p>
+<pre><code>guanyador: &lt;nom&gt; (&lt;quantitat&gt;)</code></pre>
+<p>Si no queda cap postor (tots s’han retirat o ningú ha ofert prou),
+cal escriure:</p>
+<pre><code>no hi ha guanyador</code></pre>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La primera línia conté un enter, el preu mínim de sortida. Les línies
+següents contenen events de tipus <code>oferta</code> o
+<code>retira</code>, com s’ha descrit. Els noms dels postors no contenen
+espais.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Cada cop que la millor oferta canvia, una línia amb el format
+indicat. La millor oferta pot canviar tant per una nova oferta que
+superi l’anterior com per la retirada del postor que tenia la millor
+oferta. Al final, una línia amb el guanyador o indicant que no n’hi
+ha.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>El centre d’interès en aquest problema és
+l’<strong>eficiència</strong>.</p>
+<p>Als fitxers públics (icona del gatet) trobaràs els contenidors de
+PRO2 (<code>stack.hh</code>, <code>queue.hh</code>,
+<code>heap.hh</code>, i la seva dependència <code>assert.hh</code>), un
+<code>program.cc</code> buit per començar, un <code>Makefile</code> i el
+directori <code>.vscode</code> amb la configuració per compilar i
+debuggar amb VSCode.</p>
+<p>Implementa el programa al fitxer <code>program.cc</code> i envia’l al
+Jutge. Pots fer servir qualsevol contenidor de la STL i els de PRO2 que
+necessitis.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-04-02T11:45:49.981Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

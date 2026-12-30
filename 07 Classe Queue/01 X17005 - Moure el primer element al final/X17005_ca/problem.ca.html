@@ -1,0 +1,55 @@
+<h1 id="mètode-per-a-moure-el-primer-element-duna-cua-cap-a-la-última-posició">Mètode
+per a moure el primer element d’una cua cap a la última posició</h1>
+<p>Implementeu un nou mètode de la classe Queue que mogui el seu element
+del front cap a la última posició. En cas que la cua no tingui cap
+element, la funció no farà res.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>queue.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Queue</code></span>. Haureu de buscar dins
+<span><code>queue.hh</code></span> la part:</p>
+<pre><code>// Pre:
+// Post: L&#39;element que estava en primera posició de la cua implícita
+//       ha estat mogut cap a la última posició.
+//       En el cas en que la cua no tingués cap element, res ha canviat.
+// Descomenteu les següents dues linies i implementeu la funció:
+// void moveFrontToLast() {
+// }</code></pre>
+<p>Haureu de descomentar les dues línies que s’indiquen i implementar
+aquest mètode. No toqueu la resta de la implementació de la classe,
+excepte si, per algun motiu, considereu que necessiteu afegir algun
+mètode auxiliar a la part privada.</p>
+<p>La idea és que la vostra implementació treballi amb punters. De fet,
+molt possiblement, una implementació basada en usar
+<span><code>front</code></span>, <span><code>pop</code></span> i
+<span><code>push</code></span> serà massa lenta i no superarà els jocs
+de proves privats.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>queue.hh</code></span>.
+Només cal que pugeu <span><code>queue.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una cua d’strings que se suposa
+inicialment buida:</p>
+<pre><code>push x (x és string)
+pop
+front
+size
+moveToLast</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni
+front sobre cua buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe cua.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>front</code></span>, s’escriurà el
+front actual de la cua. Per a cada instrucció
+<span><code>size</code></span>, s’escriurà la mida de la cua. El
+programa que us oferim ja fa això. Només cal que implementeu el mètode
+abans esmentat.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:51:14.269Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

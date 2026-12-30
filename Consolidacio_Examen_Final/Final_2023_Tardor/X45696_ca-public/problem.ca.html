@@ -1,0 +1,121 @@
+<h1 id="avaluar-expressions-booleanes">Avaluar expressions
+booleanes</h1>
+<p><span><strong>INTRODUCCIÓ:</strong></span></p>
+<p>En aquest exercici considerarem arbres d’strings que representen
+expressions booleanes sobre valors
+<span><strong><code>true, false</code></strong></span> i els operadors
+booleans <span><strong><code>and, or, not</code></strong></span>. En el
+cas de <span><strong><code>not</code></strong></span>, que és un
+operador amb un sol operand, considerarem que aquest operand és sempre
+el fill esquerre. Per exemple, el següent arbre representa l’expressió
+<span><strong><code>(true or false) and (not(false))</code></strong></span>.
+Aquesta expressió s’avalua a
+<span><strong><code>true</code></strong></span>.</p>
+<pre><code>               and
+                |
+       --------- ---------
+      |                   |
+      or                 not
+      |                   |
+  ---- ----           ----
+ |         |         |
+true     false     false</code></pre>
+<p><span><strong>EXERCICI:</strong></span></p>
+<p>Afegiu un métode a la classe Arbre que, quan el paràmetre implícit
+sigui un arbre binari d’strings que representa una expressió booleana
+correcta sobre <span><strong><code>true,false</code></strong></span> i
+operadors <span><strong><code>and,or,not</code></strong></span>, retorni
+la seva avaluació.</p>
+<p>Mostrem un exemple de paràmetre d’entrada de la funció i la
+corresponent sortida. Si l’arbre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+és</p>
+<pre><code>                        and            
+                         |
+                --------- ---------
+               |                   |
+               or                 not
+               |                   |
+           ---- ----           ----
+          |         |         |
+         true     false     false</code></pre>
+<p>llavors tenim que la crida <span><code>a.evaluate()</code></span>
+retornarà <span><code>true</code></span>.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>Arbre.hh</code></span>, a on hi ha una implementació de la
+classe genèrica Arbre binari. Haureu de buscar dins
+<span><code>Arbre.hh</code></span> les següents línies:</p>
+<pre><code>// Pre:  el, p.i. és un arbre no buit que representa una expressió booleana correcta
+//       sobre els valors true,false i els operadors and,or,not.
+// Post: Retorna l&#39;avaluació de l&#39;expressió representada pel p.i.  
+// Descomenteu les següents dues línies i implementeu el mètode:
+//  bool evaluate(){
+// }</code></pre>
+<p>Descomenteu les dues línies que s’indiquen i implementeu el mètode,
+fent servir l’operació privada que trobareu just després i que també
+haureu d’implementar. No toqueu la resta de la implementació de la
+classe.</p>
+<p>La implementació d’aquest mètode hauria de consistir en accedir a
+nodes mitçançant punters. De fet, possiblement qualsevol altra
+implementació produirà error d’execució.</p>
+<p><span><strong>Observació:</strong></span> Per a superar els jocs de
+proves privats convindrà tenir en compte aquestes optimitzacions
+típiques d’expressions booleanes:</p>
+<ul>
+<li><p>Si una expressió
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>1</mn></msub><annotation encoding="application/x-tex">e_1</annotation></semantics></math>
+s’avalua a <span><code>false</code></span>, llavors l’avaluació de
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>1</mn></msub><annotation encoding="application/x-tex">e_1</annotation></semantics></math>
+<span><code>and</code></span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>)
+és <span><code>false</code></span> i no requereix avaluar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>.</p></li>
+<li><p>Si una expressió
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>1</mn></msub><annotation encoding="application/x-tex">e_1</annotation></semantics></math>
+s’avalua a <span><code>true</code></span>, llavors l’avaluació de
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>1</mn></msub><annotation encoding="application/x-tex">e_1</annotation></semantics></math>
+<span><code>or</code></span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>)
+és <span><code>true</code></span> i no requereix avaluar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mn>2</mn></msub><annotation encoding="application/x-tex">e_2</annotation></semantics></math>.</p></li>
+</ul>
+<p>De fet, les operacions <span><code>and</code></span> i
+<span><code>or</code></span> de <span><code>C++</code></span> ja
+optimitzen així, de manera que una solució senzilla i natural hauria de
+poder superar tots els jocs de proves.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>Arbre.hh</code></span>.
+Només cal que pugeu <span><code>Arbre.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Un nombre arbitrari d’arbres. Cada cas consisteix en una descripció
+d’un arbre binari que representa una expressió booleana correcta. La
+descripció consisteix en un recorregut en preordre del nodes de l’arbre,
+amb marques on hi anirien els arbres buits. Fixeu-vos en que el programa
+que us oferim ja s’encarrega de llegir aquestes entrades. Només cal que
+implementeu la funció abans esmentada.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida conté la corresponent avaluació de
+l’arbre. Fixeu-vos en que el programa que us oferim ja s’encarrega
+d’escriure aquesta avaluació. Només cal que implementeu la funció abans
+esmentada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>La vostra funció i subfuncions que creeu han de treballar només amb
+arbres, punters i nodes d’arbre. Heu de trobar una solució
+<span><strong>RECURSIVA</strong></span> del problema.</p>
+<p>Avaluació sobre 10 punts:</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>Solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta, de cost lineal i
+que optimitza operacions booleanes, i capaç de superar els jocs de
+proves públics i privats. Entenem com a solució lenta una que no és
+ràpida, però és correcta i capaç de superar els jocs de proves
+públics.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:52:29.789Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

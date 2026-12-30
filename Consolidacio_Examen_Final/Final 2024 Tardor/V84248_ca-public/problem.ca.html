@@ -1,0 +1,49 @@
+<h1 id="subarbre-menor-de-productes">Subarbre menor de Productes</h1>
+<p>En aquest exercici haureu de resoldre un algorisme de la pràctica,
+però en comptes d’usar la classe <code>BinTree</code> programareu
+l’algorisme en la classe <code>Arbre</code>. No es poden cridar les
+operacions d’<code>Arbre</code>, sinó que heu de programar-ho tot usant
+punters.</p>
+<p>L’algorisme crea, a partir d’un arbre de sales i un conjunt de
+productes que es troben a l’arbre, el <strong>subarbre mínim</strong>
+que inclogui l’arrel, i tots els productes del conjunt.</p>
+<p>La capçalera i especificació són les següents:</p>
+<pre><code>/**
+* @pre:  El árbol (p.i.) está vacío. Los productos del set están todos
+*        en el árbol &#39;a&#39;.
+*
+* @post: El árbol (p.i.) contiene el subárbol menor de &#39;a&#39; que incluye todos
+*        los &#39;productos&#39;, incluyendo la raiz.
+*/
+void crear_subarbol(const Arbre&amp; a, set&lt;string&gt;&amp; productos);</code></pre>
+<p>(La declaració de <code>crear_subarbol</code> es troba al final del
+fitxer <code>Arbre.hh</code>.)</p>
+<p>Els fitxers públics (icona del gatet) inclouen un <code>.tar</code>
+amb <code>main.cc</code>, <code>Arbre.hh</code>,
+<code>Arbre-io.hh</code>, i un <code>Makefile</code>. També s’inclouen
+els jocs de prova públics per comoditat. Fent &quot;<code>make</code>&quot; a la
+carpeta on es descomprimeixi el <code>.tar</code> es pot compilar, i amb
+&quot;<code>make test</code>&quot; es pot provar amb els jocs de prova (els
+fitxers <code>*.inp</code>).</p>
+<p>El <code>main.cc</code> ja s’encarrega de llegir l’entrada, crear el
+subarbre i produir la sortida. Per lliurar, només és necessari pujar al
+Jutge el vostre fitxer <code>Arbre.hh</code> modificat.</p>
+<h2 class="unnumbered" id="observacions">Observacions</h2>
+<p>Tingueu present que el nom de la funció està en <em>castellà</em>:
+<code>crear_subarbol</code>.</p>
+<p>Per tal de programar l’operació anterior, podríeu necessitar alguna
+operació privada i possiblement <code>static</code>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada és una representació textual de l’arbre de sales de la
+botiga, i una seqüència amb el conjunt de productes que ha seleccionat
+l’usuari, tal com a la pràctica. (Això ja està implementat a
+<code>main.cc</code>).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és la representació textual del subarbre menor trobat.
+(Això també està implementat a <code>main.cc</code>).</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:50:08.724Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

@@ -1,0 +1,63 @@
+<h1 id="determinar-si-un-arbre-binari-està-ben-barrejat">Determinar si
+un arbre binari està ben barrejat</h1>
+<p>Un arbre d’elements de tipus <code>T</code> està ben barrejat si: és
+buit; o és una fulla; o bé els valors de l’arrel, l’arrel del fill
+esquerre i l’arrel del fill dret, són tots diferents entre sí. A més,
+els subarbres fills han de ser, també, arbres ben barrejats.</p>
+<p>Implementa un <em>mètode públic</em> de la classe
+<code>Arbre&lt;T&gt;</code> que determini si un arbre està ben barrejat.
+La declaració és la següent:</p>
+<pre><code>/**
+ * @brief Determina si un arbre està ben barrejat.
+ *
+ * Un arbre està ben barrejat si és buit, és una fulla, o bé els 
+ * valors d&#39;arrel, fill esquerre i fill dret són tots diferents 
+ * entre sí. Alhora, els fills han de ser també arbres ben barrejats.
+ *
+ * @returns `true` si l&#39;arbre està ben barrejat, `false` altrament.
+ */
+bool well_mixed() const;</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Per poder avaluar l’ús de punters, <em>no feu servir altres mètodes,
+ni públics ni privats,</em> de la classe per resoldre el problema,
+accediu sempre als membres privats directament.</p>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Arbre.hh</code></td>
+<td style="text-align: left;">la classe <code>Arbre&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal (gestiona l’entrada
+i sortida)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code> al
+terminal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per compilar i debuggar amb F5</td>
+</tr>
+</tbody>
+</table>
+<p>Per entregar només cal <strong>enviar el fitxer <code>Arbre.hh</code>
+modificat.</strong></p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p><em>De l’entrada se n’encarrega ja el programa principal.</em>
+L’entrada està formada per diferents cassos seguits. Cada arbre
+d’entrada és una línia de números o <code>#</code>s en preordre (un
+<code>#</code> indica un arbre buit).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p><em>De la sortida també se n’encarrega el programa principal.</em> La
+sortida mostra &quot;si&quot; quan l’arbre no està ben barrejat o &quot;no&quot; si no ho
+està, cada resultat en una línia separada.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Mª Lluïsa Bonet i Pau Fernández</p>
+<p><span>Generació:</span> 2026-01-27T18:48:51.933Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

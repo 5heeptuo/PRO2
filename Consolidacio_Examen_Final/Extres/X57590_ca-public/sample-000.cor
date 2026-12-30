@@ -1,0 +1,34 @@
+([])
+([])
+a b c ([])
+a b c d e f g h ([])
+(a) b c d e f g h []
+(a) b c d e f g h []
+a b (c) d e f g h []
+(a) b c d e f g h []
+a b (c) d e f g h []
+a b c d (e) f g h []
+a b c (d) e f g h []
+a b (c) d e f g h []
+a b (c) d e f g h []
+c
+a b (c) d e f [g] h
+a b (c) d e f g [h]
+a b (c) d e [f] g h
+a b (c) [d] e f g h
+a b c [d] (e) f g h
+[a] b (c) d e f g h
+m k i [a] b (c) d e f g h j l
+m k i a [b] (c) d e f g h j l
+m
+m
+m k (i) a b c [d] e f g h j l
+i
+d
+m k o (i) a b c p [d] e f g h j l
+k o (i) a b c p [d] e f g h j
+k o i (a) b c p d e f [g] h j
+k o i (b) c p d e f [h] j
+k o i (x) c p d e f [y] j
+k o i x c (p) d e f y j []
+k o i x c p (d) e f y j []

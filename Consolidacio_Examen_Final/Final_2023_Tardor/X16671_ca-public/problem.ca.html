@@ -1,0 +1,135 @@
+<h1 id="push-i-pop-delements-marcats-a-la-classe-stack">Push i pop
+d’elements marcats a la classe Stack</h1>
+<p>En aquest exercici estendrem la classe
+<span><code>Stack</code></span> afegint un nou mètode anomenat
+<span><code>push_mark</code></span>. A priori, aquest mètode fa el
+mateix que el mètode <span><code>push</code></span> existent. També
+afegirem un altre nou mètode anomenat
+<span><code>pop_mark</code></span>. L’efecte de
+<span><code>pop_mark</code></span> és anar eliminant elements del cim de
+la pila fins que, o bé hi ha un element al cim que va ser afegit amb
+<span><code>push_mark</code></span>, o bé s’ha buidat la pila.</p>
+<p>Fixeu-vos en el següent exemple de programa i en la seva execució
+descrita en els seus comentaris, a on denotem entre corxets els elements
+afegits amb <span><code>push_mark</code></span>:</p>
+<pre><code>Stack&lt;string&gt; s;  // s:
+s.push(&quot;a&quot;);      // s: a
+s.push(&quot;b&quot;);      // s: a,b
+s.push_mark(&quot;c&quot;); // s: a,b,[c]
+s.push(&quot;d&quot;);      // s: a,b,[c],d
+s.push(&quot;e&quot;);      // s: a,b,[c],d,e
+s.push_mark(&quot;f&quot;); // s: a,b,[c],d,e,[f]
+s.push(&quot;g&quot;);      // s: a,b,[c],d,e,[f],g
+s.push(&quot;h&quot;);      // s: a,b,[c],d,e,[f],g,h
+s.push(&quot;i&quot;);      // s: a,b,[c],d,e,[f],g,h,i
+s.pop();          // s: a,b,[c],d,e,[f],g,h
+s.pop_mark();     // s: a,b,[c],d,e,[f]
+s.pop_mark();     // s: a,b,[c],d,e,[f]
+s.pop();          // s: a,b,[c],d,e
+s.pop();          // s: a,b,[c],d
+s.pop_mark();     // s: a,b,[c]
+s.pop_mark();     // s: a,b,[c]
+s.pop();          // s: a,b
+s.pop_mark();     // s:</code></pre>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>stack.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Stack</code></span>. Haureu de buscar dins
+<span><code>stack.hh</code></span> les següents línies:</p>
+<pre><code>  struct Item {
+    T value;
+    Item* next;
+    // Afegeix el que calgui per a poder recordar si un element està marcat.
+    // ...
+  };
+
+  ...
+
+  // Modifica aquesta funció per a recordar que l&#39;element afegit no està marcat.
+  void push(T value) {
+    Item *pnewitem = new Item();
+    pnewitem-&gt;value = value;
+    pnewitem-&gt;next = ptopitem;
+    ptopitem = pnewitem;
+    _size++;
+  }
+
+  ...
+
+  // Pre:
+  // Post: S&#39;afegeix value al cim de la pila, com a element marcat.
+  // Descomenteu les següents dues linies i implementeu el mètode:
+  // void push_mark(T value) {
+  // ...
+  // }
+
+  // Pre: 
+  // Post: S&#39;han eliminat del cim de la pila el mínim nombre d&#39;elements necessaris
+  //       per tal de garantir que o bé el cim de la pila té un element que va ser
+  //       afegit amb push_mark, o bé la pila és buida.
+  //       En particular, si el cim de la pila ja tenia un element marcat, no s&#39;ha eliminat res.
+  // Descomenteu les següents dues linies i implementeu el mètode:
+  // void pop_mark() {
+  // ...
+  // }</code></pre>
+<p>Afegiu el que cal dins de l’struct Item, i descomenteu les linies que
+s’indiquen i implementeu els mètodes.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>stack.hh</code></span>.
+Només cal que pugeu <span><code>stack.hh</code></span> al jutge.</p>
+<p><span><strong>Observació:</strong></span> En aquest exercici es
+prefereix una solució basada en manegar punters abans que una solució
+basada en cridar a mètodes primitius de la pròpia classe.</p>
+<p><span><strong>Observació:</strong></span> En els jocs de proves no es
+copiaran piles. Per tant, no cal que adapteu les funcions per a copiar
+piles, i per tant no cal decidir que passa amb els elements marcats
+d’una pila quan es copien en una altra pila.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa té una primera línia amb o bé
+<span><strong><code>int</code></strong></span> o bé
+<span><strong><code>string</code></strong></span>, que indica el tipus T
+dels elements de la pila <span><code>s</code></span> amb la que
+treballarà el programa, que se suposa inicialment buida. Després, hi ha
+una seqüència d’instruccions del següent tipus que s’aniran aplicant
+sobre la pila:</p>
+<pre><code>push x (x és de tipus T)
+pop
+top
+size
+print
+push_mark x (x és de tipus T)
+pop_mark</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni top
+sobre pila buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe pila.
+Només cal que feu els canvis abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>top</code></span>, s’escriurà el
+top actual de la pila, per a cada instrucció
+<span><code>print</code></span>, s’escriurà el contingut de la pila, i
+per a cada instrucció <span><code>size</code></span>, s’escriurà la mida
+de la pila. El programa que us oferim ja fa això. Només cal que
+implementeu els mètodes abans esmentats i les modificacions que
+considereu oportunes a la classe.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta i capaç de superar
+els jocs de proves públics i privats. Entenem com a solució lenta una
+que no és ràpida, però és correcta i capaç de superar els jocs de proves
+públics. Per exemple, una solució que superi tots els jocs de proves
+però que manegui incorrectament la memòria serà invalidada i tindrà nota
+0.</p>
+<p>Una solució basada en cridar a mètodes primitius de la pròpia classe
+pot tenir una certa penalització en la nota.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:51:08.518Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

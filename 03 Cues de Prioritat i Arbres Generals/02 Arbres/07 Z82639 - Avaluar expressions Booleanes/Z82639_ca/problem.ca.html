@@ -1,0 +1,77 @@
+<h1 id="avaluar-expressions">Avaluar expressions</h1>
+<p>En aquest exercici considerarem arbres que representen expressions
+Booleanes sobre els operadors <code>and</code>, <code>or</code>, i
+<code>not</code>, amb els operands 0 (fals) i 1 (cert). Per exemple, el
+següent arbre</p>
+<pre><code>or
+|-- and
+|   |-- 1
+|   &#39;-- 0
+|-- or
+|   |-- not
+|   |   &#39;-- 0
+|   |-- 1
+|   &#39;-- 0
+&#39;-- 0</code></pre>
+<p>representa l’expressió
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>∧</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>¬</mi><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mn>1</mn><mo>∨</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>∨</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(0 \wedge 1) \vee ((\lnot 0) \vee 1 \vee 0) \vee 0</annotation></semantics></math>.
+Els nodes d’aquest arbre poden ser enters o operadors. Quan són
+operadors, els fills del node són els operands. Quan són operands, no
+tenen fills. La negació sempre té només un operand.</p>
+<p>Implementeu, doncs, la funció següent:</p>
+<pre><code>/**
+ * @brief Avalua un arbre no buit que representa una expressió Booleana.
+ *
+ * L&#39;expressió és sobre l&#39;1 (true) i el 0 (fals) i els operadors 
+ * &#39;and&#39;, &#39;or&#39;, i &#39;not&#39;.
+ *
+ * @pre L&#39;arbre és no buit i l&#39;expressió és correcta, és a dir, els operands
+ * &#39;and&#39; i &#39;or&#39; tenen més d&#39;un operand, i l&#39;operador &#39;not&#39; en té només 1.
+ *
+ * @param t Arbre que representa l&#39;expressió.
+ * @return Resultat de l&#39;avaluació de l&#39;expressió.
+ */
+bool evaluate(Tree&lt;string&gt; t);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>tree.hh</code></td>
+<td style="text-align: left;">la classe <code>Tree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de
+<code>Tree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>eval.hh</code></td>
+<td style="text-align: left;">la declaració de la funció a
+implementar</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal</td>
+</tr>
+</tbody>
+</table>
+<p>També hi ha un <code>Makefile</code> i el directori
+<code>.vscode</code> que té la configuració per compilar i depurar amb
+VSCode.</p>
+<p>Cal implementar <code>evaluate</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar, i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Cada cas consisteix en una representació textual d’una expressióa del
+tipus definit. (Aquesta lectura ja la fa el programa principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida és el resultat d’avaluar l’expressió, cada
+resultat en una línia separada. (Això també ho fa el programa
+principal.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-01-25T21:40:59.454Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

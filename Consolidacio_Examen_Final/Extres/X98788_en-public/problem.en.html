@@ -1,0 +1,57 @@
+<h1 id="mètode-per-a-sumar-el-contingut-que-ve-duna-altra-cua">Mètode
+per a sumar el contingut que ve d’una altra cua</h1>
+<p>Implementeu un nou mètode de la classe Queue que rebi una altra cua
+del mateix tipus com a paràmetre i modifiqui tots els elements de la cua
+implícita a base de sumar els elements corresponents de l’altra cua.
+Òbviament, aquest mètode només serà útil quan instanciem la classe Queue
+amb un tipus per al qual estigui definida la operació suma.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>queue.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Queue</code></span>. Haureu de buscar dins
+<span><code>queue.hh</code></span> la part:</p>
+<pre><code>// Pre:
+// Post: Al primer element de la cua implícita se li ha sumat
+//       el primer element de q,
+//       al segon element de la cua implícita se li ha sumat
+//       el segon element de q, i així successivament.
+//       Si la cua implícita era més llarga que q,
+//       llavors aquells elements extres no han canviat.
+//       Si q era més llarga que la cua implícita, llavors aquells elements
+//       extres de q han estat afegits al final de la cua implícita
+//       en el mateix ordre.
+// Descomenteu les següents dues linies i implementeu la funció:
+// void operator+=(const Queue&lt;T&gt; &amp;q) {
+// }</code></pre>
+<p>Haureu de descomentar les dues línies que s’indiquen i implementar
+aquest mètode. No toqueu la resta de la implementació de la classe,
+excepte si, per algun motiu, considereu que necessiteu afegir algun
+mètode auxiliar a la part privada.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>queue.hh</code></span>.
+Només cal que pugeu <span><code>queue.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="input">Input</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus. En totes elles, ’id’ i ’id2’ són strings que identifiquen cues
+sobre les quals s’apliquen el mètodes. S’assumeix que totes les cues
+usades estaran buides inicialment:</p>
+<pre><code>id.push x (x és un enter)
+id.pop
+&lt;&lt; id
+id += id2</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop sobre
+cua buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe cua.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="output">Output</h2>
+<p>Per a cada instrucció
+<span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mo>&lt;</mo></mrow><annotation encoding="application/x-tex">&lt;&lt;</annotation></semantics></math><code> id</code></span>,
+s’escriurà el contingut actual de la cua identificada per
+<span><code>id</code></span>. El programa que us oferim ja fa això.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="problem-information">Problem information</h2>
+<p><span>Author:</span> PRO2</p>
+<p><span>Generation:</span> 2026-01-27T18:58:18.418Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

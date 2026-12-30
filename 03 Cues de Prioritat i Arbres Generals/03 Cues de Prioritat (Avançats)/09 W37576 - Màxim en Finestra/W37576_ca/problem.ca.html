@@ -1,0 +1,57 @@
+<h1 id="màxim-en-finestra">Màxim en Finestra</h1>
+<p>Donada una seqüència de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+enters i una mida de finestra
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
+per a cada posició
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+de la seqüència cal trobar el màxim de la finestra que acaba a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+La finestra conté els elements des de la posició
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>i</mi><mo>−</mo><mi>W</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(0, i - W + 1)</annotation></semantics></math>
+fins a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+(ambdós inclosos).</p>
+<p>Per resoldre aquest problema de manera eficient, farem servir una cua
+de prioritat (en el nostre cas, un <em>max-heap</em>) que emmagatzema
+parelles (valor, índex). Definim l’struct:</p>
+<pre><code>struct Elem {
+    int valor;
+    int index;
+};</code></pre>
+<p>amb la comparació:</p>
+<pre><code>bool operator&gt;(const Elem&amp; a, const Elem&amp; b) {
+    return a.valor &gt; b.valor;
+}</code></pre>
+<p>La tècnica per poder fer això de forma eficient és la següent. Per a
+cada nou element de la seqüència, el fiquem a la cua de prioritat.
+Després, mentre l’element del cim tingui un índex fora de la finestra
+(és a dir, <code>index &lt;= i - W</code>), el traiem. El màxim actual
+de la finestra serà, doncs, el valor del cim de la cua de prioritat.</p>
+<p>Aquesta tècnica s’anomena “esborrat mandrós” (<em>lazy
+deletion</em>): els elements que ja no pertanyen a la finestra no
+s’eliminen immediatament, sinó que es treuen només quan arriben al cim
+del heap. Això fa que l’algorisme sigui molt eficient en la
+pràctica.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La primera línia conté un enter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W \geq 1</annotation></semantics></math>),
+la mida de la finestra. A continuació, una seqüència d’enters separats
+per espais fins al final de l’entrada.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada posició de la seqüència (començant per la primera), el
+màxim de la finestra corresponent, un per línia.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Aquest és un problema d’eficiència. Una solució ingènua que recorri
+tota la finestra per a cada posició no passarà els casos de prova grans,
+però la solució amb una cua de prioritat sí.</p>
+<p>Has d’enviar un fitxer <code>program.cc</code> que inclogui
+<code>&quot;heap.hh&quot;</code>. Als fitxers públics trobaràs
+<code>heap.hh</code> i <code>assert.hh</code>.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-05T11:27:37.502Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

@@ -1,0 +1,50 @@
+<h1 id="mètode-de-queue-per-a-multiplicar-els-elements-de-la-cua-per-un-paràmetre">Mètode
+de Queue per a multiplicar els elements de la cua per un paràmetre</h1>
+<p>Implementeu un nou mètode de la classe Queue que rebi un element com
+a paràmetre i modifiqui tots els elements de la cua a base de
+multiplicar-los per aquest paràmetre. Òbviament, aquest mètode només
+serà útil quan instanciem la classe Queue amb un tipus per al qual
+estigui definida la operació producte.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>queue.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Queue</code></span>. Haureu de buscar dins
+<span><code>queue.hh</code></span> la part:</p>
+<pre><code>// Pre:
+// Post: Tots els elements de la cua implícita han estat multiplicats per &#39;value&#39;.
+// Descomenteu les següents dues linies i implementeu la funció:
+// void operator*=(T value) {
+// }</code></pre>
+<p>Haureu de descomentar les dues línies que s’indiquen i implementar
+aquest mètode. No toqueu la resta de la implementació de la classe,
+excepte si, per algun motiu, considereu que necessiteu afegir algun
+mètode auxiliar a la part privada.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>queue.hh</code></span>.
+Només cal que pugeu <span><code>queue.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una cua de doubles que se suposa
+inicialment buida:</p>
+<pre><code>push x (x és un double)
+pop
+front
+size
+*= x (x és un double)</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni
+front sobre cua buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe cua.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>front</code></span>, s’escriurà el
+front actual de la cua. Per a cada instrucció
+<span><code>size</code></span>, s’escriurà la mida de la cua. El
+programa que us oferim ja fa això. Només cal que implementeu el mètode
+abans esmentat.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:56:40.951Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

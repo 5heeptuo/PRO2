@@ -1,0 +1,42 @@
+<h1 id="alçada-dun-arbre">Alçada d’un arbre</h1>
+<p>L’alçada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+d’un arbre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+és:</p>
+<ol>
+<li><p>0, si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+és buit; i,</p></li>
+<li><p>1 més que l’alçada màxima dels fills, si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+no és buit.</p></li>
+</ol>
+<p>Implementa la funció:</p>
+<pre><code>/**
+ * @brief Calcula l&#39;alçada d&#39;un arbre
+ *
+ * @param t Un arbre.
+ * @returns L&#39;alçada de l&#39;arbre, segons la definició anterior.
+ */
+int tree_height(Tree&lt;int&gt; t);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) són: la classe
+<code>Tree</code> (fitxer <code>tree.hh</code>), l’entrada/sortida de
+<code>Tree</code> (<code>tree-io.hh</code>) i el programa principal.
+També hi ha un <code>Makefile</code> i el directori <code>.vscode</code>
+que té la configuració per compilar i debuggar amb VSCode.</p>
+<p>Has d’implementar <code>tree_height</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar (està preparat per poder
+compilar i debuggar amb VSCode), i finalment <strong>enviar només el
+fitxer amb la funció</strong>.</p>
+<p>Els exemples d’entrada/sortida mostren que el <code>main</code> que
+utilitza el Jutge llegeix una seqüència d’arbres i, per a cadascún,
+crida la funció <code>tree_height</code>, mostrant les sumes en línies
+separades. (Per tant, no cal implementar-lo.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-01-25T21:40:52.512Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

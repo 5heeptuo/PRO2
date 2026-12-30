@@ -1,0 +1,82 @@
+<h1 id="afegir-elements-a-un-stack-només-si-continua-siguent-creixent.">Afegir
+elements a un Stack només si continua siguent creixent.</h1>
+<p>En aquest exercici modificarem el mètode
+<span><code>push</code></span> de la classe
+<span><code>Stack</code></span> per tal d’assegurar que els seus
+elements estan sempre ordenats de forma estríctament creixent des del
+fons fins el top de la pila. El canvi és molt senzill: en una crida a
+<span><code>push</code></span>, si afegir l’element provocarà que
+l’<span><code>Stack</code></span> deixi de ser estríctament creixent,
+llavors aquest element s’ignora i no s’afegeix.</p>
+<p>Per exemple, suposeu que l’<span><code>Stack</code></span>
+<span><code>s</code></span> conté els elements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,3,6]</annotation></semantics></math>
+(on els elements els representem en ordre des del fons fins el top, i en
+particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>
+és l’element del top de la pila), i que es fa una crida
+<span><code>s.push(4)</code></span>. Llavors,
+<span><code>s</code></span> no haurà canviat i continuarà contenint
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,3,6]</annotation></semantics></math>.
+Una crida <span><code>s.push(6)</code></span> tampoc provocarà cap
+canvi. Però una crida <span><code>s.push(7)</code></span> provocarà que
+<span><code>s</code></span> passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,3,6,7]</annotation></semantics></math>.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>stack.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Stack</code></span>. Haureu de buscar dins
+<span><code>stack.hh</code></span> la implementació del mètode
+<span><code>push</code></span> i adaptar-lo convenientment.</p>
+<p>Podeu suposar que el tipus genèric <span><code>T</code></span> de la
+classe té predefinida la operació de comparació
+<span><code>&lt;</code></span>. Fins i tot, si voleu, poseu suposar que
+també teniu <span><code>&gt;, &lt;=, &gt;=</code></span>, tot i que
+realment no cal. De fet, es testejarà la vostra implementació amb el
+tipus <span><code>T=int</code></span>. Ara bé, una solució que no sigui
+genèrica es considerarà incorrecta i serà invalidada a posteriori,
+encara que superi els jocs de proves.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs fa include de
+<span><code>stack.hh</code></span>. Només cal que pugeu
+<span><code>stack.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa comença amb una declaració d’unes quantes
+piles d’enters (<span><code>s0, s1, ...</code></span>), i després té una
+seqüència de comandes sobre les piles declarades. Com que ja us oferim
+el <span><code>main.cc</code></span>, no cal que us preocupeu
+d’implementar la lectura d’aquestes entrades. Només cal que implementeu
+la extensió de la classe pila abans esmentada.</p>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni top
+sobre pila buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe pila.
+Només cal que feu els canvis abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada comanda d’escriptura sobre la sortida s’escriurà el
+resultat corresponent. El <span><code>main.cc</code></span> que us
+oferim ja fa això. Només cal que implementeu la extensió de la classe
+pila abans esmentada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta i capaç de superar
+els jocs de proves públics i privats. Entenem com a solució lenta una
+que no és ràpida, però és correcta i capaç de superar els jocs de proves
+públics.</p>
+<p>Una solució que no sigui genèrica (per a qualsevol tipus T amb &lt;,
+&gt;, &lt;=, &gt;=) serà invalidada i rebrà nota 0, encara que superi
+els jocs de proves.</p>
+<p>Una solució que crei memòria innecessàriament rebrà una penalització,
+i aquesta penalització serà fins i tot major si a sobre aquesta memòria
+innecessària no s’allibera, encara que superi els jocs de proves.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:51:51.376Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

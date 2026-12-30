@@ -1,0 +1,36 @@
+<h1 id="guanyadors">Guanyadors</h1>
+<p>Suposant la declaració de la tupla <code>Player</code> següent</p>
+<pre><code>struct Player { 
+    string name; 
+    int score;
+};</code></pre>
+<p>fes una funció amb la capçalera</p>
+<pre><code>vector&lt;string&gt; winners(vector&lt;Player&gt;::iterator begin,
+                       vector&lt;Player&gt;::iterator end);</code></pre>
+<p>que retorni un vector amb els jugadors amb la puntuació màxima.
+Tingues en compte que pot haver-hi empat múltiple.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La funció rep dos iteradors indicant principi i final d’una
+subseqüència en un vector de jugadors. Aquesta subseqüència pot tenir
+qualsevol longitud, fins i tot ser buida. La subseqüència també podria
+ser el vector sencer.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La funció retorna un vector amb els noms dels jugadors que tenen
+alhora la puntuació màxima en el mateix ordre que es troben al vector
+original.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Als fitxers públics (icona del gatet) trobaràs: <code>main.cc</code>,
+<code>player.hh</code> (declaració de la tupla <code>Player</code>),
+<code>guanyadors.cc</code> (a on has d’implementar la funció). També hi
+ha un <code>Makefile</code> i el directori <code>.vscode</code> que té
+la configuració per compilar i debuggar amb VSCode.</p>
+<p>Has d’implementar <code>winners</code> en el fitxer
+<code>guanyadors.cc</code>, compilar (està preparat per poder compilar i
+debuggar amb VSCode), i enviar només el fitxer
+<code>guanyadors.cc</code>.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-02-25T09:46:59.175Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

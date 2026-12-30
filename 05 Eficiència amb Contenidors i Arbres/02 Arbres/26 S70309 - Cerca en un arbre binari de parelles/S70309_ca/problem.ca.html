@@ -1,0 +1,60 @@
+<h1 id="cerca-en-un-arbre-binari-de-parelles">Cerca en un arbre binari
+de parelles</h1>
+<p>Implementa la funció:</p>
+<pre><code>/**
+ * @brief Cerca l&#39;enter d&#39;un `pair&lt;int, string&gt;` en un arbre binari i
+ *        retorna el `string` associat a aquest enter.
+ *
+ * @param t Arbre binari de parelles d&#39;enters i `string`s.
+ * @param x Valor a cercar.
+ * @param trobat Paràmetre de sortida amb l&#39;`string` associat a `x`.
+ *
+ * @returns `true` si `x` és el `first` d&#39;algun parell a `t`,
+ *          `false` en cas contrari.
+ *
+ * @post Si el resultat és `true`, `trobat` conté l&#39;`string` associat a `x`.
+ */
+bool find_first(BinTree&lt;pair&lt;int, string&gt;&gt; t, int x, string&amp; trobat);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>bintree.hh</code></td>
+<td style="text-align: left;">la classe <code>BinTree</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de <code>BinTree</code>
+(inclou <code>operator&gt;&gt;</code> i <code>operator&lt;&lt;</code>
+per <code>pair</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal</td>
+</tr>
+</tbody>
+</table>
+<p>També hi ha un <code>Makefile</code> i el directori
+<code>.vscode</code> que té la configuració per compilar i debuggar amb
+VSCode.</p>
+<p>Cal implementar <code>find_first</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar (està preparat per poder
+compilar i debuggar amb VSCode), i finalment <strong>enviar només el
+fitxer amb la funció</strong>.</p>
+<p>La solució ha de ser <strong>eficient</strong>: cal que abandoni la
+cerca tan aviat com trobi el valor buscat.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada conté un arbre binari de parelles
+<code>pair&lt;int, string&gt;</code> en format visual, seguit d’una
+línia buida, i tot seguit una seqüència d’enters a cercar.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada enter cercat, si es troba a l’arbre, s’escriu l’enter i
+l’<code>string</code> associat. Si no es troba, s’escriu un missatge
+indicant-ho.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-04-02T20:59:23.326Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

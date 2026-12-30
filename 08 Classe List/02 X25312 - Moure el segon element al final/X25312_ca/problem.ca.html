@@ -1,0 +1,85 @@
+<h1 id="mètode-de-la-classe-llista-per-a-moure-el-segon-element-al-final">Mètode
+de la classe llista per a moure el segon element al final</h1>
+<p>Implementeu un nou mètode de la classe List que tregui l’element
+situat en segona posició, i el posi al final de la llista. En altres
+paraules, si el contingut de la llista és
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,a_2,a_3,\ldots,a_n]</annotation></semantics></math>,
+a on els elements es presenten des del principi de la llista fins al
+final, llavors recol.locar el segon element de la llista al final
+d’aquesta la deixa així:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,a_3,\ldots,a_n,a_2]</annotation></semantics></math>.
+El els casos especials en que la llista té
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+o
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+o
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+elements, el mètode no fa res.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>list.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>List</code></span>. Haureu de buscar dins
+<span><code>list.hh</code></span> la part:</p>
+<pre><code>// Pre: 
+// Post: El segon element de la llista s&#39;ha mogut a l&#39;última posició.
+//       Si hi havia menys de tres elements a la llista, llavors res ha canviat.
+//       No s&#39;ha creat ni eliminat memòria.
+// Descomenteu les següents dues linies i implementeu la funció:
+// void moveSecondToLast() {
+// }</code></pre>
+<p>Haureu de descomentar les dues línies que s’indiquen i implementar
+aquest mètode. No toqueu la resta de la implementació de la classe,
+excepte si, per algun motiu, considereu que necessiteu afegir algun
+mètode auxiliar a la part privada.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>list.hh</code></span>.
+Només cal que pugeu <span><code>list.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una llista que se suposa inicialment
+buida i un iterador que se suposa situat inicialment al principi (i
+final) d’aquesta llista:</p>
+<pre><code>push_front s (s és un string)
+push_back s (s és un string)
+pop_front 
+pop_back
+it++
+it--
+*it
+print
+moveSecondToLast</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense
+<span><code>pop_front</code></span> ni
+<span><code>pop_back</code></span> sobre llista buida, ni
+<span><code>it</code></span> tenint <span><code>it</code></span> situat
+al <span><code>end</code></span> de la llista). Tampoc hi haurà
+<span><code>pop_front</code></span> just quan l’iterador estigui
+apuntant al primer element de la llista, ni hi haurà
+<span><code>pop_back</code></span> just quan l’iterador estigui apuntant
+a l’últim element de la llista (tingueu en compte que l’últim element de
+la llista no és el <span><code>end</code></span> de la llista).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe list.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>it</code></span>, s’escriurà el
+contingut apuntat per l’iterador. Per a cada instrucció
+<span><code>print</code></span> s’escriurà el contingut de tota la
+llista. El programa que us oferim ja fa això. Només cal que implementeu
+el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 6 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució lenta una que és correcta i capaç de superar
+els jocs de proves públics. Entenem com a solució ràpida una que és
+correcta i capaç de superar els jocs de proves públics i privats.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:52:02.775Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

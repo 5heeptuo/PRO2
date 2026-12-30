@@ -1,0 +1,61 @@
+<h1 id="pop-n">Pop N</h1>
+<p>Implementa un <em>mètode públic</em> de la classe
+<code>Stack&lt;T&gt;</code> que elimini l’element i-èssim des del cim de
+la pila. És a dir, considerem que el cim de la pila té l’índex 0.</p>
+<p>La declaració és la següent:</p>
+<pre><code>/**
+ * @post: S&#39;ha eliminat de la pila l&#39;element `i`-èssim, amb `i` en el
+ *        rang de 0 a N-1 (amb 0 el cim), sent N la mida de la pila. 
+ *        Si l&#39;índex no està en el rang 0 a N-1, la pila no canvia.
+ */
+void eliminar(int i);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Per poder avaluar l’ús de punters, <em>no feu servir altres mètodes,
+ni públics ni privats</em> de la classe per resoldre el problema,
+accediu sempre als membres privats directament.</p>
+<p>Observeu que a l’entrada la pila es llegeix començant per la base
+fins al cim, que surt l’últim, i en canvi a la sortida és al revés (les
+marques <code>&lt;top&gt;</code> i <code>&lt;bottom&gt;</code> ho
+aclareixen).</p>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>stack.hh</code></td>
+<td style="text-align: left;">la classe <code>Stack&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal (gestiona l’entrada
+i sortida)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code> al
+terminal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per compilar i depurar amb F5</td>
+</tr>
+</tbody>
+</table>
+<p>Per entregar només cal <strong>enviar el fitxer <code>stack.hh</code>
+modificat.</strong></p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p><em>De l’entrada ja se n’encarrega el programa principal.</em>
+L’entrada està formada per diferents cassos seguits. Cada cas conté un
+enter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+seguit d’una pila (una seqüència d’enters acabada amb
+<code>#</code>).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p><em>De la sortida també se n’encarrega el programa principal.</em> La
+sortida mostra la pila resultant després d’eliminar l’element i-èssim
+des del top.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Mª Lluïsa Bonet i Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-25T18:22:54.334Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

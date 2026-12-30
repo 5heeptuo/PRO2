@@ -1,0 +1,74 @@
+<h1 id="guillem-tell">Guillem Tell</h1>
+<p>En Guillem Tell entrena la seva punteria llençant fletxes contra una
+diana. El centre de la diana és el punt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0, 0)</annotation></semantics></math>
+del pla, i cada fletxa acaba clavada en un punt
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x, y)</annotation></semantics></math>.</p>
+<p>Escriu un programa que mantingui un <em>taulell</em> amb els
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+tirs més propers al centre de la diana. El programa rep dos enters,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.
+Després llegeix una seqüència de punts 2D (les posicions de cada
+fletxa). Cada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+tirs, el programa ha de mostrar el taulell amb els
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+tirs més propers al centre, ordenats de més proper a més llunyà. Si dos
+tirs tenen la mateixa distància al centre, va primer el que té la
+coordenada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+més petita, i si coincideixen, el que té la
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+més petita.</p>
+<p>Si en algun moment hi ha menys de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+tirs, el taulell mostra només els que hi hagi.</p>
+<p>Si al final de l’entrada la quantitat de tirs no és múltiple de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>,
+cal mostrar el taulell una última vegada.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La primera línia conté dos enters
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>.
+Les línies següents contenen dos reals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+cadascuna, les coordenades de cada tir.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Cada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+tirs, el taulell amb els
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+tirs més propers al centre (o menys si no n’hi ha prou), un per línia
+amb el format <code>(x, y)</code>. Entre dues taules consecutives, una
+línia amb <code>---</code>.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>El centre d’interès en aquest problema és
+l’<strong>eficiència</strong>.</p>
+<p>No cal calcular arrels quadrades per comparar distàncies al centre:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mo>&lt;</mo><msqrt><mrow><msup><mi>x</mi><mo>′</mo></msup><msup><mi></mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mi></mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x^2 + y^2} &lt; \sqrt{x&#39;^2 + y&#39;^2}</annotation></semantics></math>
+és equivalent a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>&lt;</mo><msup><mi>x</mi><mo>′</mo></msup><msup><mi></mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mo>′</mo></msup><msup><mi></mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2 + y^2 &lt; x&#39;^2 + y&#39;^2</annotation></semantics></math>.</p>
+<p>Si feu servir un <code>Heap</code>, penseu quin signe ha de tenir la
+prioritat perquè el tir “pitjor” dels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+millors estigui sempre accessible al capdamunt.</p>
+<p>Als fitxers públics (icona del gatet) trobaràs els contenidors de
+PRO2 (<code>stack.hh</code>, <code>queue.hh</code>,
+<code>heap.hh</code>, i la seva dependència <code>assert.hh</code>), un
+<code>program.cc</code> buit per començar, un <code>Makefile</code> i el
+directori <code>.vscode</code> amb la configuració per compilar i
+debuggar amb VSCode.</p>
+<p>Implementa el programa al fitxer <code>program.cc</code> i envia’l al
+Jutge. Pots fer servir qualsevol contenidor de la STL i els de PRO2 que
+necessitis.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-04-06T16:55:28.304Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

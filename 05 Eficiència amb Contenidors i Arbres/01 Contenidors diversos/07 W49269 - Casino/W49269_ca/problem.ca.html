@@ -1,0 +1,52 @@
+<h1 id="casino">casino</h1>
+<p>Fes un programa que <strong>calcula els beneficis</strong> dels
+jugadors d’un casino. Els esdeveniments que descriuen el que li pot
+succeir a una persona <code>P</code> al casino són:</p>
+<ul>
+<li><p>&quot;<code>P enters</code>&quot;: entra al casino;</p></li>
+<li><p>&quot;<code>P leaves</code>&quot;: marxa del casino; i</p></li>
+<li><p>&quot;<code>P wins x</code>&quot;: guanya una quantitat <code>x</code>
+entera (potser negativa!).</p></li>
+</ul>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal, buit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code>
+còmodament</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">carpeta per compilar i debuggar amb
+VSCode</td>
+</tr>
+</tbody>
+</table>
+<p>Cal enviar el programa sencer en un sol fitxer.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada consisteix en una llista cronològica d’esdeveniments per a
+diferents persones, en el format esmentat. L’entrada pot tenir
+esdeveniments invàlids, com ara: 1) un &quot;<code>enters</code>&quot; si la
+persona ja estava al casino, 2) un &quot;<code>leaves</code>&quot; si la persona
+no estava al casino, i 3) un &quot;<code>wins</code>&quot; si la persona no estava
+al casino. En el cas d’un esdeveniment invàlid, cal ignorar
+l’esdeveniment i seguir com si no hagués succeït.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Cada cop que una persona surt del casino, cal mostrar el benefici que
+ha aconseguit (pot ser negatiu), amb la frase &quot;<code>P has won x</code>&quot;
+(<code>P</code> és la persona i <code>x</code> els beneficis). Al final,
+cal deixar una línia buida, i després produir una llista ordenada per
+nom dels beneficis de cada persona que encara era al casino, usant la
+frase &quot;<code>P is winning x</code>&quot;.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T14:00:33.984Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

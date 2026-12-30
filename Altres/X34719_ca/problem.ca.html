@@ -1,0 +1,63 @@
+<h1 id="scraper-bots">Scraper Bots</h1>
+<p>L’empresa Digital Pond disposa del registre de visites a la seva web
+(també anomenat el <em>log</em>) des de tots els ordinadors del món. El
+registre és cronològic i té el següent format:</p>
+<pre><code>72.91.13.24  /favicon.ico  11797
+62.55.11.182 /index.html   15244
+13.13.4.81   /js/main.js   17912
+171.82.6.28  /login        21892
+72.91.13.24  /index.html   29265
+171.82.6.28  /detail?id=13 54401
+...</code></pre>
+<p>A cada línia del registre hi ha un accés a una pàgina del servidor
+web, amb la IP (adreça d’internet numèrica de l’ordinador que inicia la
+connexió), la ruta o <em>path</em> dins de la web (p.e.
+<code>/index.html</code>), i finalment l’instant de temps de la connexió
+(que es mesura en mil·lisegons des del moment d’iniciar el servidor
+web).</p>
+<p>Digital Pond ens demana que fem un programa per detectar
+<strong>scraper bots</strong>, que són programes que rastregen la web a
+molta velocitat, descarregant totes les pàgines que van trobant. Aquests
+programes poden ser ben intencionats(com el <em>Google Bot</em>), però
+també poden ser utilitzats per a l’extracció de dades de la web sense
+permís.</p>
+<p>Sigui
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_1, a_2, \ldots, a_n</annotation></semantics></math>
+la seqüència d’accessos des d’una IP donada, per exemple,
+<code>89.68.225.93</code>. Considerarem que aquesta IP és un
+<em>bot</em> si la seqüència d’accessos conté una subseqüència de 20
+accessos consecutius
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>19</mn></mrow></msub></mrow><annotation encoding="application/x-tex">a_i, \ldots, a_{i+19}</annotation></semantics></math>
+amb
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">1 \leq i \leq n-19</annotation></semantics></math>
+tal que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">time(a_{k+1}) - time(a_{k}) &lt; 100</annotation></semantics></math>,
+amb
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>i</mi><mo>+</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">i \leq k \leq i+18</annotation></semantics></math>,
+i a on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">time(a)</annotation></semantics></math>
+és el temps de l’accés
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+Un reguitzell d’accessos amb diferències de temps tan petites és un
+ritme de visites impossible per a un humà i per tant demostra que
+l’accés prové d’una màquina.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>El llistat d’accessos a la web, un per línia: la IP, el <em>path</em>
+i un temps en mil·lisegons, que representa el temps transcorregut des de
+l’inici de l’execució del servidor.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Si no hi ha bots, una línia amb &quot;No bots&quot;. En cas contrari, tantes
+línies com <em>bots</em> s’hagin trobat, i en cadascuna la IP seguida de
+tots els <em>paths</em> consultats pel bot (incloent els que estan fora
+de la subseqüència que l’ha delatat), separats per un espai, i per ordre
+lexicogràfic. Les diferents IPs també s’han desciure per ordre
+lexicogràfic, malgrat les IPs siguin numèriques.(En ordre lexicogràfic,
+la IP &quot;111.2.2.2&quot; és més petita que &quot;2.2.2.2&quot;, perquè, si es miren els
+dígits com lletres, el dígit <code>1</code> és més petit que el dígit
+<code>2</code>.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:37:14.458Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

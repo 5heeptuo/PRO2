@@ -1,0 +1,40 @@
+<h1 id="arbre-de-sumes-dun-arbre-donat">Arbre de sumes d’un arbre
+donat</h1>
+<p>Considerem la representació habitual amb nodes de la classe
+<em>Arbre</em> per manegar arbres binaris genèrics d’elements de tipus
+<strong>T</strong> que podeu trobar als fitxers públics. El nodes
+contenen la <strong>info</strong> i dos apuntadors <strong>segE</strong>
+i <strong>segD</strong> als fills esquerra i dret. Un arbre només té un
+atribut: un punter al <strong>primer node</strong>.</p>
+<p>Definim l’arbre suma d’un arbre donat com aquell arbre identic al
+donat pero en el que els nodes contenen la suma del subarbre
+corresponent. Per exemple</p>
+<ol>
+<li><p>Si el p.i. és originalment (recorregut en preordre)</p>
+<pre><code>2 3 2 0 0 1 0 0 4 0 3 0 0 </code></pre>
+<p>l’arbre suma serà (recorregut en inordre)</p>
+<pre><code>0 2 0 6 0 1 0 15 0 7 0 3 0</code></pre></li>
+</ol>
+<p>Dissenyeu aquesta operació</p>
+<pre><code>void arb_sumes(Arbre&lt;int&gt; &amp;asum) const
+/* Pre: cert */
+/* Post: l&#39;arbre asum és l&#39;arbre suma del p.i. */</code></pre>
+<p>No utilitzeu cap de les operacions primitives del arbres, accediu
+directament als atributs de la classe <em>Arbre</em>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada és un arbre binari, que serà llegit en preordre, en el
+paràmetre implícit.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és l’arbre suma del paràmetre implícit recorregut en
+inordre.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Només s’ha d’enviar un fitxer anomenat “program.hh”que contengui la
+funció amb la capçalera de l’enunciat i qualsevol altra funció auxiliar
+que cregueu convenient, sense la funció main i sense posar-hi cap
+“include”.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Xavier Messeguer</p>
+<p><span>Generació:</span> 2026-01-27T18:50:49.843Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

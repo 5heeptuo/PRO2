@@ -1,0 +1,58 @@
+<h1 id="mètode-de-stack-per-a-accedir-al-segon-element-des-del-top">Mètode
+de Stack per a accedir al segon element des del top</h1>
+<p>Implementeu un nou mètode de la classe Stack que retorni el segon
+element des del top. En el cas especial en que hi hagi només un element,
+llavors retornarà aquest element. S’assumeix que no tindrà lloc el cas
+especial en que no hi hagi cap element.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>stack.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Stack</code></span>. Haureu de buscar dins
+<span><code>stack.hh</code></span> la part:</p>
+<pre><code>// Pre:  La pila implícita té un element o més.
+// Post: Retorna l&#39;element de la pila implícita que es troba en segona posició des del top.
+//       Si la pila té només un element, llavors retorna aquest element.
+// Descomenteu les següents dues linies i implementeu el mètode:
+// T top2() {
+// }</code></pre>
+<p>Haureu de descomentar les dues línies que s’indiquen i implementar
+aquest mètode. No toqueu la resta de la implementació de la classe,
+excepte si, per algun motiu, considereu que necessiteu afegir algun
+mètode auxiliar a la part privada.</p>
+<p>Preferiblement, haurieu d’aconseguir implementar
+<span><code>top2</code></span> a base de treballar amb els punters de
+l’objecte. De fet, una implementació a base d’usar
+<span><code>push</code></span> i <span><code>pop</code></span> i
+<span><code>top</code></span> us permetrà passar els jocs de proves
+públics, però no els privats. Recordeu que és important alliberar la
+memòria que ja no s’utilitzarà més.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>stack.hh</code></span>.
+Només cal que pugeu <span><code>stack.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una pila que se suposa inicialment
+buida:</p>
+<pre><code>push x (x és un string)
+pop
+top
+top2</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense
+<span><code>pop</code></span> ni <span><code>top</code></span> ni
+<span><code>top2</code></span> sobre pila buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe pila.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>top</code></span>, s’escriurà el
+top actual de la pila. Per a cada instrucció
+<span><code>top2</code></span>, s’escriurà el segon element des del top
+de la pila, o el del top de la pila si la pila només té un element. El
+programa que us oferim ja fa això. Només cal que implementeu el mètode
+abans esmentat.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO1</p>
+<p><span>Generació:</span> 2026-01-27T18:57:18.495Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

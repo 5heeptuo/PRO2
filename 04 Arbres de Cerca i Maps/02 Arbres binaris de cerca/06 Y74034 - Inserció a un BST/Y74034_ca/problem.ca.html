@@ -1,0 +1,40 @@
+<h1 id="inserció-a-un-bst">Inserció a un BST</h1>
+<p>Donat un arbre binari de cerca (BST) d’enters i un valor, implementa
+una funció que retorni un nou BST amb el valor inserit a la posició
+correcta. Si el valor ja existeix a l’arbre, la funció ha de retornar el
+mateix arbre sense canvis.</p>
+<pre><code>/**
+ * @brief Insereix un valor en un BST.
+ *
+ * @param t Un arbre binari de cerca.
+ * @param x Valor a inserir.
+ * @returns Un nou BST amb `x` inserit a la posició correcta.
+ *          Si `x` ja és a `t`, retorna `t` sense canvis.
+ */
+BinTree&lt;int&gt; bst_inserta(BinTree&lt;int&gt; t, int x);</code></pre>
+<p>Recordeu que <code>BinTree&lt;int&gt;</code> és immutable: no es pot
+modificar un arbre existent, sinó que cal construir-ne un de nou.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada consisteix en una seqüència de casos. Cada cas conté un
+arbre binari de cerca en format visual i, a continuació, una seqüència
+d’enters a inserir.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida mostra l’arbre resultant d’inserir tots
+els valors a l’arbre inicial, en format visual.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) són: la classe
+<code>BinTree</code> (fitxer <code>bintree.hh</code>), l’entrada/sortida
+de <code>BinTree</code> (<code>bintree-io.hh</code>) i el programa
+principal. També hi ha un <code>Makefile</code> i el directori
+<code>.vscode</code> que té la configuració per compilar i debuggar amb
+VSCode.</p>
+<p>Has d’implementar <code>bst_inserta</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar (està preparat per poder
+compilar i debuggar amb VSCode), i finalment <strong>enviar només el
+fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-12T16:22:21.130Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

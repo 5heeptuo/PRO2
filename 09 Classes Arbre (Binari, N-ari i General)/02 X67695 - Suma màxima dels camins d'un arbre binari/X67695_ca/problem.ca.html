@@ -1,0 +1,60 @@
+<h1 id="suma-màxima-dels-camins-dun-arbre-binari">Suma màxima dels
+camins d’un arbre binari</h1>
+<p>Afegiu una operació pública a la classe <em>Arbre</em> vista a teoria
+que calculi la suma del camí de suma màxima d’un arbre binari.</p>
+<p>Recordeu que hem definit un <em>camí</em> a un arbre com una
+successió de nodes que van de l’arrel a una fulla. Us demanem
+implementar una operació nova d’aquesta classe, amb la següent
+especificació pre/post, on el tipus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+ha de tenir definides les operacions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>
+(suma) i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>&gt;</mo><annotation encoding="application/x-tex">&gt;</annotation></semantics></math>
+(més gran que):</p>
+<pre><code>T max_suma_cami() const 
+/* Pre: el parametre implicit no es buit */
+/* Post: el resultat es la suma del cami de suma maxima del parametre implicit */</code></pre>
+<p>Exemple: si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+és el següent arbre d’enters</p>
+<pre><code>                      7
+                  ---- ----
+                 |         |
+                 2         9
+              --- ---    -- --
+             |       |  |     |
+            10       8  12    13
+         ---- ----                
+        |         |
+       -1         4 
+     --- ---       
+    |       |
+   -2       -5
+ --- ---       
+|       |
+3       6</code></pre>
+<p>llavors la crida <strong>a.max_suma_cami()</strong> ha de retornar 29
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(7+9+13)</annotation></semantics></math>.</p>
+<p>Dissenyeu aquesta operació sense utilitzar cap de les operacions
+primitives del arbres, accedint directament als atributs de la classe
+<em>Arbre</em>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada és un arbre binari que serà el paràmetre implícit de la
+funció.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és la suma del camí de suma màxima del paràmetre
+implícit.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Només s’ha d’enviar un fitxer anomenat <em>program.hh</em>, que
+contengui la funció amb la capçalera de l’enunciat i qualsevol altra
+funció auxiliar que cregueu convenient, sense la funció main i sense
+posar-hi cap <em>include</em>. A l’apartat <em>Public files</em>
+trobareu els fitxers que us calen per construir la vostra solució.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Alberto Moreno (adaptador), Ramon Ferrer i
+Cancho (responsable), Borja Valles (readaptador)</p>
+<p><span>Generació:</span> 2026-01-27T18:54:32.702Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

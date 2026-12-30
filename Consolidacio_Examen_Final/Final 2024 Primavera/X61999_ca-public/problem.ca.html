@@ -1,0 +1,97 @@
+<h1 id="mètode-de-la-classe-arbre-per-a-comptar-el-nombre-de-nodes-amb-valor-estríctament-major-que-el-valor-del-seu-node-pare">Mètode
+de la classe Arbre per a comptar el nombre de nodes amb valor
+estríctament major que el valor del seu node pare</h1>
+<p>En aquest exercici afegirem un nou mètode
+<span><code>numIncreasing</code></span> a la classe
+<span><code>Arbre</code></span> per a calcular el nombre de nodes que
+guarden un valor estríctament major que el valor guardat en el seu node
+pare. Fixeu-vos que l’arrel de l’arbre no compta perquè no té node
+pare.</p>
+<p>Per exemple, suposeu que aquest és l’arbre representat per la
+variable <span><code>a</code></span> de tipus
+<span><code>Arbre</code></span>:</p>
+<pre><code>                                         6
+                                         |
+                                 -------- --------
+                                |                 |
+                                3                 6
+                                |                 |
+                         ------- -------      ---- ----
+                        |               |    |         |
+                        2               6    9         9
+                        |               |
+                    ----            ---- ----
+                   |               |         |
+                   2               7         2
+                   |               |         |
+               ---- ----       ---- ----      ----
+              |         |     |         |         |
+              9         0     0         7         9</code></pre>
+<p>Llavors, la crida <span><code>a.numIncreasing()</code></span> ha de
+retornar 6.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>Arbre.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Arbre</code></span>. Haureu de buscar dins
+<span><code>Arbre.hh</code></span> les següents línies i implementar els
+mètodes que s’hi indiquen:</p>
+<pre><code>  // Pre:
+  // Post: Retorna el nombre de parelles de nodes de l&#39;arbre representat pel paràmetre implícit
+  // que no son l&#39;arrel i que guarden un valor
+  // estríctament major que el valor guardat al seu node pare.
+  // Descomenteu les següents dues linies i implementeu el mètode:
+  // int numIncreasing() const{
+  // }
+private:
+
+  // Pre:
+  // Post: Retorna el nombre de parelles de nodes de l&#39;arbre representat per n
+  // que no son l&#39;arrel i que guarden un valor
+  // estríctament major que el valor guardat al seu node pare.
+  // Descomenteu les següents dues linies i implementeu el mètode:
+  // static int numIncreasingAux(node_arbre *n ){
+  // }</code></pre>
+<p>Podeu suposar que el tipus genèric <span><code>T</code></span> de la
+classe té predefinida la operació de comparació
+<span><code>&lt;</code></span>. Fins i tot, si voleu, poseu suposar que
+també teniu <span><code>&gt;, &lt;=, &gt;=</code></span>, tot i que
+realment no cal. De fet, es testejarà la vostra implementació amb el
+tipus <span><code>T=int</code></span>. Ara bé, una solució que no sigui
+genèrica es considerarà incorrecta i serà invalidada a posteriori,
+encara que superi els jocs de proves.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs fa include de
+<span><code>Arbre.hh</code></span>. Només cal que pugeu
+<span><code>Arbre.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada conté un nombre arbitrari d’arbres. Cada cas consisteix en
+una descripció d’un arbre binari d’enters. La descripció consisteix en
+un recorregut en preordre dels nodes de l’arbre, amb marques on hi
+anirien els arbres buits. Fixeu-vos en que el programa que us oferim ja
+s’encarrega de llegir aquestes entrades. Només cal que implementeu els
+mètodes abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida conté la corresponent avaluació de
+l’arbre. Fixeu-vos en que el programa que us oferim ja s’encarrega
+d’escriure aquesta avaluació. Només cal que implementeu els mètodes
+abans esmentats.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta, de cost lineal i
+capaç de superar els jocs de proves públics i privats. Entenem com a
+solució lenta una que no és ràpida, però és correcta i capaç de superar
+els jocs de proves públics.</p>
+<p>Una solució que no sigui genèrica (per a qualsevol tipus T amb
+&lt;,&gt;,&lt;=,&gt;= predefinits) serà invalidada i rebrà nota 0,
+encara que superi els jocs de proves.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:53:55.155Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

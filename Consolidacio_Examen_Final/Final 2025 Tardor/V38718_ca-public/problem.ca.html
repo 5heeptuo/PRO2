@@ -1,0 +1,62 @@
+<h1 id="splice-en-llistes">Splice en llistes</h1>
+<p>En aquest exercici implementareu el mètode <code>splice</code> per a
+la classe <code>List</code>. Aquest mètode rep un iterador
+<code>it</code> i una llista <code>L</code> com a paràmetres, i té el
+següent comportament: tots els elements de <code>L</code> s’insereixen a
+la llista paràmetre implícit just abans de la posició indicada per
+<code>it</code>, i després de la inserció la llista <code>L</code> queda
+buida. La declaració és la següent:</p>
+<pre><code>/**
+ * @brief s&#39;introdueix una llista al p.i. just davant de iterator.
+ *
+ * @pre   `L` es una altra llista. it apunta a un element de la llista
+ *         p.i. o a la posició end().
+ *
+ * @post  A la llista (p.i.) s&#39;ha introduit la llista L just
+ *        davant d&#39;on apunta l&#39;iterator. L queda buida. it no es mou.
+ */
+
+void splice(iterator&amp; it, List&amp; L);</code></pre>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>list.hh</code></td>
+<td style="text-align: left;">la classe <code>List&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal (gestiona l’entrada
+i sortida)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code> al
+terminal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per compilar i debuggar amb F5</td>
+</tr>
+</tbody>
+</table>
+<p>Per entregar només cal <strong>enviar el fitxer <code>list.hh</code>
+modificat.</strong></p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p><em>De l’entrada se n’encarrega ja el programa principal.</em>
+L’entrada està formada per diferents cassos seguits. Cada cas comença
+amb un enter que indica la posició on inserir, seguit de dues llistes
+(cada llista acaba amb <code>#</code>).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p><em>De la sortida també se n’encarrega el programa principal.</em> La
+sortida mostra la primera posició de l’iterador, seguit de la primera
+llista després de fer el <code>splice</code>, el valor apuntat per
+l’iterador un cop fet el <code>splice</code>, i finalment la segona
+llista (que haurà quedat buida), totes 4 informacions en linies
+separades i amb una línia en blanc entre cassos.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Mª Lluïsa Bonet i Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-25T18:20:56.671Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

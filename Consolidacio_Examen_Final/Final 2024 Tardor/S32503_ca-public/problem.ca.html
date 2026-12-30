@@ -1,0 +1,72 @@
+<h1 id="rotació-en-una-cua">Rotació en una cua</h1>
+<p>Disposem d’una classe <code>Queue</code> (fitxer
+<code>queue.hh</code>) que implementa una cua de valors de tipus
+<code>T</code>. Es tracta d’afegir un mètode
+<strong><code>rotate</code></strong> a la classe <code>Queue</code>, que
+rep un valor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+i té el següent comportament.</p>
+<ul>
+<li><p>Si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+no es troba a la cua, aquesta no canvia.</p></li>
+<li><p>Si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+apareix a la cua, l’element de valor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+passa a ser el primer de la cua, posant tots els anteriors a aquest al
+final de la cua, en el mateix ordre en què estaven. (Si la cua conté
+diversos elements de valor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>,
+es pren el primer.)</p></li>
+</ul>
+<p>Per exemple, si la cua és <code>x y z a b c d</code>, i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+és <code>a</code>, llavors la cua es converteix en
+<code>a b c d x y z</code>. La capçalera del mètode a implementar
+és:</p>
+<pre><code>/**
+ * @pre:  Cierto.
+ *
+ * @post: Si la cola (p. i.) no contiene el valor value, ésta no cambia. 
+ *        Si la cola lo contiene, se tomará como referencia la primera 
+ *        aparición, y se moverán todos los elementos anteriores a ésta al
+ *        final de la cola, en el mismo orden en que estaban.
+ */
+void rotate(T value);</code></pre>
+<p>(El mètode <code>rotate</code> es troba al final del fitxer
+<code>queue.hh</code>.)</p>
+<p>Els fitxers públics (icona del gatet) inclouen un <code>.tar</code>
+amb <code>main.cc</code>, <code>queue.hh</code> i un
+<code>Makefile</code>. També s’inclou una còpia dels jocs de prova
+públics per comoditat. A la carpeta on es descomprimeixin es pot:
+compilar amb &quot;<code>make</code>&quot;; i testar amb
+&quot;<code>make test</code>&quot;.</p>
+<p>El <code>main.cc</code> ja s’encarrega de llegir l’entrada, processar
+les comandes i produir la sortida. Per entregar, només cal pujar al
+Jutge el vostre fitxer <code>queue.hh</code> modificat.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa és una seqüència de comandes com les següents
+que s’aniran aplicant sobre una cua de <code>string</code>s que està
+inicialment buida:</p>
+<pre><code>push x     // llegeix un string i el posa a la cua
+pop
+front
+size
+rotate x   // llegeix un string i rota la cua
+print      // mostra la cua a la sortida</code></pre>
+<p>Es pot suposar que la seqüència d’entrada serà correcta (p. e., sense
+comandes <code>pop</code> ni <code>front</code> quan la cua està
+buida).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és el resultat de les comandes <code>size</code>,
+<code>front</code> o <code>print</code>. Consulteu els jocs de prova, ja
+que són auto-explicatius.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>L’<strong>eficiència</strong> de l’algorisme és important.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:48:12.212Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

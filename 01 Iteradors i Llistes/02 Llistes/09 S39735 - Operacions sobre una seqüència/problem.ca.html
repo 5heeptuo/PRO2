@@ -1,0 +1,54 @@
+<h1 id="operacions-sobre-una-seqüència">Operacions sobre una
+seqüència</h1>
+<p>Escriu un programa que mantingui una seqüència d’enters i una posició
+dins de la seqüència. Inicialment, la seqüència és buida i la posició és
+al final (és a dir, darrere l’últim element, no es troba sobre cap
+element).</p>
+<p>El programa ha de llegir i executar una seqüència de comandes. Les
+comandes possibles són:</p>
+<ul>
+<li><p><code>ins x</code>: Insereix l’enter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+just davant de la posició actual. Després, la posició apunta al nou
+element inserit.</p></li>
+<li><p><code>del</code>: Si la seqüència és buida o la posició és al
+final, no fa res. Altrament, esborra l’element apuntat per la posició i
+la posició passa a apuntar al que era el següent element (o al final, si
+l’element esborrat era l’últim).</p></li>
+<li><p><code>++</code>: Si la posició no és al final, avança al següent
+element. Altrament, no fa res.</p></li>
+<li><p><code>--</code>: Si la seqüència és buida o la posició és al
+primer element, no fa res. Altrament, retrocedeix a l’element
+anterior.</p></li>
+</ul>
+<p>Per exemple, partint de la seqüència buida, <code>ins 3</code>
+insereix el 3 i la posició hi apunta. Després, <code>ins 1</code>
+insereix l’1 just davant del 3 i la posició apunta a l’1. Amb
+<code>++</code> la posició avança fins al 3. Finalment,
+<code>ins 2</code> insereix el 2 just davant del 3 i la posició hi
+apunta. La seqüència resultant és <code>1 [2] 3</code> (els claudàtors
+indiquen la posició).</p>
+<p>Després d’executar totes les comandes, el programa ha d’escriure la
+seqüència resultant amb la posició marcada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>L’eficiència del programa és important: cal triar el contenidor
+adequat perquè les operacions d’inserció i esborrat es facin en temps
+constant. En cas contrari, el programa no passarà els jocs de prova
+d’eficiència.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada consisteix en una seqüència de comandes, una per línia.
+Cada comanda pot ser <code>ins</code> (seguida d’un espai i un enter),
+<code>del</code>, <code>++</code> o <code>--</code>.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és una línia amb els elements de la seqüència separats per
+espais. L’element apuntat per la posició es mostra entre claudàtors (per
+exemple, <code>[5]</code>). Si la posició és al final, s’escriu
+<code>[]</code> al final (amb un espai de separació si la seqüència no
+és buida). Si la seqüència és buida, s’escriu únicament
+<code>[]</code>.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-02-25T09:47:43.290Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

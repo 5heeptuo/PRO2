@@ -1,0 +1,63 @@
+<h1 id="mètode-de-llistes-per-a-moure-lelement-apuntat-per-un-iterador-una-posició-cap-al-final">Mètode
+de llistes per a moure l’element apuntat per un iterador una posició cap
+al final</h1>
+<p>Implementeu un nou mètode de la classe List per a moure el contingut
+apuntat per un iterador una posició cap al final. En cas que l’iterador
+ja apunti a l’últim element de la llista, llavors el mètode no farà
+res.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>list.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>List</code></span>. Haureu de buscar dins
+<span><code>list.hh</code></span> les següents línies:</p>
+<pre><code>// Pre:  it apunta a algun element de la llista implícita.
+// Post: it continua apuntant al mateix element, el qual ha estat mogut una posició
+//       cap al final. No s&#39;ha creat ni eliminat memòria.
+//       En el cas en que l&#39;element apuntat per it ja era l&#39;últim, res ha canviat.
+// Descomenteu les següents dues linies i implementeu el mètode:
+// void moveTowardsEnd(iterator &amp;it) {
+// }</code></pre>
+<p>Descomenteu les dues linies que s’indiquen i implementeu el mètode.
+No toqueu la resta de la implementació de la classe, excepte si, per
+algun motiu, considereu que necessiteu afegir algun mètode auxiliar a la
+part privada.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>list.hh</code></span>.
+Només cal que pugeu <span><code>list.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La entrada del programa és una seqüència d’instruccions del següent
+tipus que s’aniran aplicant sobre una llista que se suposa inicialment
+buida i un iterador que se suposa situat inicialment al principi (i
+final) d’aquesta llista:</p>
+<pre><code>push_front s (s és un string)
+push_back s (s és un string)
+pop_front 
+pop_back
+it++
+it--
+*it
+moveTowardsEnd</code></pre>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense
+<span><code>pop_front</code></span> ni
+<span><code>pop_back</code></span> sobre llista buida, ni
+<span><code>it</code></span> ni <span><code>moveTowardsEnd</code></span>
+tenint <span><code>it</code></span> situat al
+<span><code>end</code></span> de la llista). Tampoc hi haurà
+<span><code>pop_front</code></span> just quan l’iterador estigui
+apuntant al primer element de la llista, ni hi haurà
+<span><code>pop_back</code></span> just quan l’iterador estigui apuntant
+a l’últim element de la llista (tingueu en compte que l’últim element de
+la llista no és el <span><code>end</code></span> de la llista).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe list.
+Només cal que implementeu els mètodes abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció <span><code>it</code></span>, s’escriurà el
+contingut apuntat per l’iterador. El programa que us oferim ja fa això.
+Només cal que implementeu el mètode abans esmentat.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:55:30.300Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

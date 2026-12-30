@@ -1,0 +1,97 @@
+<h1 id="deque">Deque</h1>
+<p>En aquest exercici cal completar la implementació d’una estructura de
+dades anomenada <code>Deque&lt;T&gt;</code>. (La llibreria estàndard de
+C++ conté una classe <code>deque</code> però la implementació que fem en
+aquest exercici n’és una simplificació.)</p>
+<p>Un <code>Deque&lt;T&gt;</code> (<em>double-ended queue</em>) funciona
+com una pila i una cua alhora. Podem introduir elements a l’inici
+(<code>push_front</code>) i també al final (<code>push_back</code>), i
+eliminar elements de l’inici (<code>pop_front</code>) i també del final
+(<code>pop_back</code>). Per tant, els mètodes <code>push</code> i
+<code>pop</code>, que a la pila i la cua afegeixen i eliminen elements
+d’un sol extrem, ara han d’indicar de quin extrem es tracta, i n’hi ha
+dos per a cada costat.</p>
+<p>Amb la finalitat de poder aprofitar la implementació de
+<code>Queue</code> i simplement afegir operacions noves, hem usat
+<code>queue.hh</code> de base i hem canviat la implementació de
+<code>Item</code>, que ara també té un apuntador a l’element anterior.
+És a dir, l’estructura de nodes és equivalent a la de
+<code>Queue</code>, però està <em>doblement enllaçada</em>.</p>
+<p>Primer familiaritza’t amb la classe <code>Deque&lt;T&gt;</code>, i
+després implementa els dos mètodes nous següents:</p>
+<p>1. Un <em>mètode públic</em> que elimini l’últim element del
+<code>Deque&lt;T&gt;</code> (<code>pop_back</code>). La declaració és la
+següent:</p>
+<pre><code>/**
+ * @brief  El Deque&lt;T&gt; (p.i.) perd l&#39;últim element si no està buit. 
+ *         Si està buit, s&#39;aborta l&#39;execució i s&#39;envia un 
+ *         missatge d&#39;error.
+ *
+ * @pre   El Deque&lt;T&gt; (p.i.) no està buit.
+ * @post  El Deque&lt;T&gt; perd l&#39;últim element.
+ */
+void pop_back();</code></pre>
+<p>2. Un <em>mètode públic</em> que afegeixi un element pel principi
+(pel &quot;front&quot;), del <code>Deque&lt;T&gt;</code>
+(<code>push_front</code>). La declaració és la seguent:</p>
+<pre><code>/**
+ * @brief  Afegeix un element al principi del Deque&lt;T&gt; (el &quot;front&quot;).
+ *
+ * @param x L&#39;element a afegir.
+ * @post  El Deque&lt;T&gt; (p.i.) té un element més al principi i el nou 
+ *        element té el valor `x`.
+ */
+void push_front(const T&amp; x);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Per poder avaluar l’ús de punters, <em>no useu altres mètodes, ni
+públics ni privats</em> de la classe per resoldre el problema, accediu
+sempre als membres privats directament.</p>
+<p>Si teniu dubtes sobre com produir el missatge d’error, mireu com es
+fa a les operacions que ja us donem implementades.</p>
+<p>Els jocs de prova estan separats en dos grups per poder treballar per
+separat en cada mètode. Un grup de jocs de prova inclou crides als
+mètodes existents de <code>Deque&lt;T&gt;</code> i també
+<code>push_front</code>; i l’altre grup inclou crides als mètodes de
+<code>Deque&lt;T&gt;</code> i també <code>pop_back</code>.</p>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>deque.hh</code></td>
+<td style="text-align: left;">la classe <code>Deque&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal (gestiona l’entrada
+i sortida)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code> al
+terminal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per compilar i depurar amb F5</td>
+</tr>
+</tbody>
+</table>
+<p>Per lliurar només cal <strong>enviar el fitxer <code>deque.hh</code>
+modificat.</strong></p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p><em>De l’entrada ja s’encarrega el programa principal.</em> L’entrada
+està formada per diferents operacions sobre el
+<code>Deque&lt;T&gt;</code>: <code>push_back</code>,
+<code>push_front</code>, <code>pop_back</code>, <code>pop_front</code>,
+<code>size</code>, <code>front</code>, <code>back</code>,
+<code>write_deque</code>, acabades amb <code>end</code>.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p><em>De la sortida també s’encarrega el programa principal.</em> La
+sortida mostra els resultats de les operacions de consulta i l’estat del
+<code>Deque&lt;T&gt;</code> quan se sol·licita.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Mª Lluïsa Bonet i Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-25T18:26:12.757Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

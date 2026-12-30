@@ -1,0 +1,54 @@
+<h1 id="reemplaça-els-nodes-dun-arbre-binari-a-profunditat-parell-per-la-suma-per-sota">Reemplaça
+els nodes d’un arbre binari a profunditat parell per la suma per
+sota</h1>
+<p>Implementeu una funció <span><strong>RECURSIVA</strong></span> que,
+donat un arbre binari d’enters, retorna un nou arbre amb la mateixa
+estructura, i a on cada posició a profunditat parell conté la suma de
+nodes del subarbre que penja d’aquella mateixa posició a l’arbre
+inicial, i a cada posició a profunditat senar hi ha exactament el mateix
+valor que es troba en aquella posició a l’arbre inicial.</p>
+<p>Sobreentenem que l’arrel de l’arbre està a profunditat 0, els nodes
+directes des de l’arrel són a profunditat 1, els nodes a distància dos
+de l’arrel són a profunditat 2, i així successivament. Aquesta és la
+capcelera:</p>
+<pre><code>/**
+ * @brief Retorna l&#39;arbre binari `t` reemplaçant els valors dels nodes
+ * a profunditat parell per la suma per sota
+ *
+ * @param t L&#39;arbre binari original.
+ *
+ * @returns Un arbre binari R amb la mateixa estructura que t.
+ * Per a cada posició p de t i R, si p és a profunditat senar,
+ * llavors t i R tenen el mateix valor a posició p.
+ * En canvi, si p es a profunditat parell, llavors el valor de R a posició
+ * p és la suma de tots els valors que es troben a t a posició p i per sota.
+ */
+BinTree&lt;int&gt; sum_below_at_even_depth(BinTree&lt;int&gt; t);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) són: la classe
+<code>BinTree</code> (fitxer <code>bintree.hh</code>), l’entrada/sortida
+de <code>BinTree</code> (<code>bintree-io.hh</code> i
+<code>bintree-inline.hh</code>) i el programa principal. També hi ha un
+<code>Makefile</code> i el directori <code>.vscode</code> que té la
+configuració per compilar i debuggar amb VSCode.</p>
+<p>Has d’implementar <code>sum_below_at_even_depth</code> en un
+<strong>fitxer <code>.cc</code> nou</strong>, compilar (està preparat
+per poder compilar i debuggar amb VSCode), i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<p>La vostra funció i subfuncions que creeu han de treballar només amb
+arbres. Molt possiblement, una solució recursiva directa serà lenta, i
+necessitareu crear alguna funció recursiva auxiliar per a produïr una
+solució més eficient capaç de superar tots els jocs de proves.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Cada cas consisteix en una representació textual d’un arbre binari
+d’enters. (Aquesta lectura ja la fa el programa principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida conté la representació textual de l’arbre
+resultant d’aplicar la funció <code>sum_below_at_even_depth</code>. (La
+sortida també la fa el programa principal.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-03-24T13:59:32.139Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

@@ -1,0 +1,83 @@
+<h1 id="round-robin">Round Robin</h1>
+<p>Un algorisme de tipus &quot;Round Robin&quot; (RR) és una forma justa de
+tractar tots els elements d’una sèrie de cues. Donades
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+cues
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>,
+amb
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1 \leq i \leq n</annotation></semantics></math>,
+cadascuna amb els seus elements per tractar, RR va passant per cada una
+d’elles, per ordre i circularment, traient i processant l’element al
+capdavant de cada cua.</p>
+<p>La circularitat (d’on prové la paraula &quot;Round&quot;) vol dir que la
+seqüència de cues es considera circular perquè com a successora de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>n</mi></msub><annotation encoding="application/x-tex">q_n</annotation></semantics></math>
+és pren
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math>,
+que tanca la seqüència de cues en un cercle. En altres paraules, un cop
+s’ha processat un element de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+es passa a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">q_{i+1}</annotation></semantics></math>,
+però després d’atendre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>n</mi></msub><annotation encoding="application/x-tex">q_n</annotation></semantics></math>,
+es torna a començar per
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math>.
+A més, si una cua
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math>
+està buida, s’ignora i es passa a la següent.</p>
+<p>Al principi, l’algorisme comença atenent la primera cua,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math>,
+i acaba quan <em>totes les cues estan buides</em>.</p>
+<p>Amb aquesta informació, implementeu la funció següent:</p>
+<pre><code>/**
+ * @brief Simula un algorisme &quot;Round Robin&quot; en un vector de cues
+ *
+ * La funció itera circularment (és a dir, considerant l&#39;element n-1 
+ * com l&#39;inmediatament anterior al 0) el vector de cues, i va afegint 
+ * els elements que treu del capdavant de cada cua en una cua resultat.
+ *
+ * @param  queues  Les cues d&#39;entrada
+ *
+ * @returns La cua resultant d&#39;aplicar l&#39;algorisme &quot;Round Robin&quot;
+ */
+queue&lt;string&gt; round_robin(vector&lt;queue&lt;string&gt;&gt;&amp; queues);</code></pre>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada consisteix en un seguit de cassos separats per una línia
+amb &quot;<code>---</code>&quot;, i cada cas conté una seqüència de línies de text
+amb la descripció d’una cua a cada línia. Cada cua és només una llista
+de paraules. (D’aquesta lectura se n’encarrega el programa
+principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és cada una de les cues resultants, una per línia, de
+cridar a <code>round_robin</code> amb cada vector de cues de l’entrada.
+(D’aquesta escriptura ja se n’encarrega el programa principal,
+també.)</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code>
+còmodament</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per poder compilar i debuggar amb F5</td>
+</tr>
+</tbody>
+</table>
+<p>Has d’implementar <code>round_robin</code> en un <strong>fitxer
+<code>.cc</code> nou</strong> i enviar <strong>només aquest fitxer amb
+la funció</strong>.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:37:06.830Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

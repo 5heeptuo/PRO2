@@ -1,0 +1,45 @@
+<h1 id="inserció-ordenada-en-pila">Inserció ordenada en pila</h1>
+<p>Disposem d’una classe <code>Stack</code> amb elements de tipus
+<code>T</code> (fitxer <code>stack.hh</code>). Implementeu un mètode
+d’aquesta classe que insereixi un nou element amb cert valor (paràmetre
+explícit) a la pila (paràmetre implícit). La pila està ordenada, i
+l’element que s’introdueix <em>manté la pila ordenada</em>.</p>
+<pre><code>/**
+ * @pre:  La pila (parámetro implícito) está ordenada
+ *        de menor (bottom) a mayor (top).
+ *
+ * @post: Se ha introducido en la pila p.i. de forma ordenada
+ *        un nodo con contenido &#39;value&#39;.
+ */
+void push_sort(T value);</code></pre>
+<p>(La declaració del mètode <code>push_sort</code> està al final del
+fitxer <code>stack.hh</code>.)</p>
+<p>Els fitxers públics (icona del gatet) inclouen un <code>.tar</code>
+amb <code>main.cc</code>, <code>stack.hh</code> i un
+<code>Makefile</code>. També s’inclou una còpia dels jocs de prova
+públics per comoditat. A la carpeta on es descomprimeixin es pot:
+compilar amb &quot;<code>make</code>&quot;; i testar amb
+&quot;<code>make test</code>&quot;.</p>
+<p>El <code>main.cc</code> ja s’encarrega de llegir l’entrada, processar
+les comandes i produir la sortida. Per entregar, només cal pujar al
+Jutge el vostre fitxer <code>stack.hh</code> modificat.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>En implementar <code>push_sort</code> no es poden cridar altres
+operacions de la classe, i tot s’ha d’implementar amb punters.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>El programa principal té un bucle on es van llegint comandes, una per
+línia, i per a cadascuna es realitza una operació de la pila. El nom de
+les comandes es correspon amb el dels mètodes de la pila. Consulteu els
+jocs de prova, ja que són auto-explicatius. Si una línia està buida o té
+un signe <code>#</code> al principi, s’ignora i es passa a la
+següent.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és l’estat de la pila cada vegada que l’entrada conté una
+comanda <code>size</code> o <code>print</code>. Consulteu els jocs de
+prova, ja que són auto-explicatius.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:49:10.429Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

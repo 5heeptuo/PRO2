@@ -1,0 +1,44 @@
+<h1 id="morse">Morse</h1>
+<p>Fes una funció amb la capçalera:</p>
+<pre><code>   string to_morse(string s, const map&lt;char,string&gt;&amp; M);</code></pre>
+<p>que rep una paraula (<code>s</code>) i la passa al codi Morse. En
+aquest codi, cada lletra de la paraula es converteix en una seqüència de
+punts i ratlles. Per exemple, en Morse la lletra <code>&#39;w&#39;</code> (un
+<code>char</code>) es tradueix com <code>&quot;.--&quot;</code> (un
+<code>string</code>).</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La funció rep una frase (amb caracters qualssevol) i un
+<code>map</code> que conté la correspondència entra cada caràcter Morse
+i la seqüència de punts i ratlles que el codifica. El <code>map</code>
+només conté com a claus lletres majúscules i dígits.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Cal treure el missatge sencer en un <code>string</code>, és a dir, la
+concatenació de totes les traduccions a Morse de cada lletra, separats
+per un espai (i sense espai al final). Si una lletra és minúscula, s’ha
+de passar a majúscules abans de buscar-la al map. Si una lletra no es
+troba al <code>map</code>, s’ha d’ignorar (un cas típic són els
+espais).</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p><strong>No</strong> feu el programa principal. El Jutge utilitza el
+següent programa principal:</p>
+<pre><code>   map&lt;char, string&gt; M;
+   M[&#39;A&#39;] = &quot;.-&quot;;   M[&#39;B&#39;] = &quot;-...&quot;; M[&#39;C&#39;] = &quot;-.-.&quot;; M[&#39;D&#39;] = &quot;-..&quot;;
+   M[&#39;E&#39;] = &quot;.&quot;;    M[&#39;F&#39;] = &quot;..-.&quot;; M[&#39;G&#39;] = &quot;--.&quot;;  M[&#39;H&#39;] = &quot;....&quot;;
+   M[&#39;I&#39;] = &quot;..&quot;;   M[&#39;J&#39;] = &quot;.---&quot;; M[&#39;K&#39;] = &quot;-.-&quot;;  M[&#39;L&#39;] = &quot;.-..&quot;;
+   M[&#39;M&#39;] = &quot;--&quot;;   M[&#39;N&#39;] = &quot;-.&quot;;   M[&#39;O&#39;] = &quot;---&quot;;  M[&#39;P&#39;] = &quot;.--.&quot;;
+   M[&#39;Q&#39;] = &quot;--.-&quot;; M[&#39;R&#39;] = &quot;.-.&quot;;  M[&#39;S&#39;] = &quot;...&quot;;  M[&#39;T&#39;] = &quot;-&quot;;
+   M[&#39;U&#39;] = &quot;..-&quot;;  M[&#39;V&#39;] = &quot;...-&quot;; M[&#39;W&#39;] = &quot;.--&quot;;  M[&#39;X&#39;] = &quot;-..-&quot;;
+   M[&#39;Y&#39;] = &quot;-.--&quot;; M[&#39;Z&#39;] = &quot;--..&quot;;
+   M[&#39;0&#39;] = &quot;------&quot;; M[&#39;1&#39;] = &quot;.-----&quot;; M[&#39;2&#39;] = &quot;..---&quot;; M[&#39;3&#39;] = &quot;...--&quot;;
+   M[&#39;4&#39;] = &quot;....-&quot;;  M[&#39;5&#39;] = &quot;.....&quot;;  M[&#39;6&#39;] = &quot;-....&quot;; M[&#39;7&#39;] = &quot;--...&quot;;
+   M[&#39;8&#39;] = &quot;---..&quot;;  M[&#39;9&#39;] = &quot;----.&quot;;
+
+   string s;
+   getline(cin, s);
+   cout &lt;&lt; &#39;&quot;&#39; &lt;&lt; to_morse(s, M) &lt;&lt; &#39;&quot;&#39; &lt;&lt; endl;</code></pre>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-18T09:27:06.960Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

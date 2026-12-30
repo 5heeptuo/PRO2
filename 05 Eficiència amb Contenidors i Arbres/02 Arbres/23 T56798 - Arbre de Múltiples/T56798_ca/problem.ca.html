@@ -1,0 +1,89 @@
+<h1 id="arbre-de-múltiples">Arbre de múltiples</h1>
+<p>Diem que un arbre binari de nombres naturals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+és un arbre &quot;de múltiples&quot; quan, per a tot node que no sigui una fulla,
+els valors de les arrels dels subarbres esquerre i dret,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+i
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+si no són buits, són multiples del valor a l’arrel de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+Considerarem que un múltiple de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+és un natural
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">m = nk</annotation></semantics></math>
+tal que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k &gt;= 1</annotation></semantics></math>.
+Per exemple, el següent arbre és de múltiples:</p>
+<pre><code>1
+|- 2
+|  |- 4
+|  &#39;- #
+&#39;- 3
+   |- 9
+   &#39;- 6
+      |- 6
+      &#39;- 12</code></pre>
+<p>Fes una funció <code>arbre_de_multiples</code> amb capçalera:</p>
+<pre><code>/**
+ * @brief Determina si un arbre és &quot;de múltiples&quot;
+ *
+ * @param  t  Un arbre binari de naturals
+ *
+ * @returns  `true` si `t` és un arbre de múltiples
+ *           `false` altrament.
+ */
+bool arbre_de_multiples(BinTree&lt;int&gt; t);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) contenen:</p>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>main.cc</code></td>
+<td style="text-align: left;">el programa principal, amb la
+entrada/sortida ja feta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree.hh</code></td>
+<td style="text-align: left;">la classe
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-io.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida de
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bintree-inline.hh</code></td>
+<td style="text-align: left;">l’entrada/sortida &quot;inline&quot; de
+<code>BinTree&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Makefile</code></td>
+<td style="text-align: left;">per compilar amb <code>make</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.vscode</code></td>
+<td style="text-align: left;">per compilar i debuggar amb VSCode</td>
+</tr>
+</tbody>
+</table>
+<p>Cal implementar <code>arbre_de_multiples</code> en un <strong>fitxer
+<code>.cc</code> nou</strong>, compilar, i finalment <strong>enviar
+només el fitxer amb la funció</strong> i funcions auxiliars si són
+necessàries.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p><em>(Això ja ho fa el programa principal donat)</em>. L’entrada
+comença amb &quot;<code>visual</code>&quot; o &quot;<code>inline</code>&quot; per indicar el
+format dels arbres d’entrada. Després ve una seqüència d’arbres en el
+format indicat.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p><em>(Això també ho fa el programa principal donat)</em>. La sortida
+són els <code>string</code>s resultants de cridar la funció
+<code>arbre_de_multiples</code>, un resultat per línia.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Mª Lluïsa Bonet i Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T13:59:08.957Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

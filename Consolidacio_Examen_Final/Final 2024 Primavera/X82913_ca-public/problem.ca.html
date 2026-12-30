@@ -1,0 +1,262 @@
+<h1 id="esquivar-a-un-altre-iterador-a-base-de-moures-un-pas-més">Esquivar a
+un altre iterador a base de moure’s un pas més</h1>
+<p>Típicament, executar <span><code>++</code></span> sobre un iterador
+que es troba a l’end de la llista produeix error d’execució, i executar
+<span><code>–</code></span> sobre un iterador que es troba al begin de
+la llista també produeix error d’execució. Per començar, en aquest
+exercici modificarem la subclasse <span><code>iterator</code></span> de
+la classe List de manera que els errors d’execució abans esmentats ja no
+es produiran. Simplement, en tals casos els iteradors no es mouran.</p>
+<p>Després modificarem la classe <span><code>iterator</code></span>
+afegint dos nous mètodes <span><code>dodge</code></span> i
+<span><code>stopDodge</code></span>, i canviant el comportament dels
+mètodes <span><code>++</code></span> i <span><code>–</code></span> com
+descrivim a continuació.</p>
+<p>El nou mètode <span><code>dodge</code></span> rebrà un altre
+<span><code>iterator</code></span> com a paràmetre (és a dir, un
+iterador del mateix tipus, tot i que potser apunta a un element d’una
+llista diferent). Una crida <span><code>it0.dodge(it1)</code></span>
+provocarà que, a partir d’ara, <span><code>it0</code></span> intenti
+evitar apuntar al mateix lloc que <span><code>it1</code></span>, a base
+de prolongar amb un pas més els moviments que ho poden provocar.</p>
+<p>Més concretament, suposem que <span><code>it0</code></span> no apunta
+a l’end de la llista. Llavors, amb una crida
+<span><code>it0++</code></span> o <span><code>++it0</code></span>,
+l’iterador <span><code>it0</code></span> farà un pas cap a l’end de la
+llista. Si després d’aquest moviment encara no ha arribat a l’end i
+passa que <span><code>it0</code></span> apunta al mateix lloc que
+<span><code>it1</code></span>, llavors encara farà un pas més cap a
+l’end de la llista.</p>
+<p>Anàlogament, suposem que <span><code>it0</code></span> no apunta al
+begin de la llista. Llavors, amb una crida
+<span><code>it0–</code></span> o <span><code>–it0</code></span>,
+l’iterador <span><code>it0</code></span> farà un pas cap al begin de la
+llista. Si després d’aquest moviment encara no ha arribat al begin i
+passa que <span><code>it0</code></span> apunta al mateix lloc que
+<span><code>it1</code></span>, llavors encara farà un pas més cap al
+begin de la llista.</p>
+<p>En altres paraules, <span><code>it0</code></span> mira de fer dos
+passos si fent-ne només un queda apuntant al mateix lloc que
+<span><code>it1</code></span>.</p>
+<p>Fixeu-vos que la crida <span><code>it0.dodge(it1)</code></span> no
+imposa restriccions al moviment de <span><code>it1</code></span>. Per
+tant, aquesta crida no implica que <span><code>it1</code></span> intenti
+esquivar <span><code>it0</code></span>.</p>
+<p>Una crida posterior <span><code>it0.dodge(it2)</code></span> posa
+restriccions al moviment de <span><code>it0</code></span> respecte de
+<span><code>it2</code></span>, però també deixa sense efecte la crida
+anterior <span><code>it0.dodge(it1)</code></span>, és a dir, cancel.la
+les restriccions del moviment de <span><code>it0</code></span> respecte
+de <span><code>it1</code></span>.</p>
+<p>Una crida posterior <span><code>it0.stopDodge()</code></span>
+cancel.la les restriccions del moviment de <span><code>it0</code></span>
+respecte de qualsevol altre iterador.</p>
+<p>Fixeu-vos en aquest exemple per tal d’acabar d’entendre-ho:</p>
+<pre><code>List&lt;int&gt; l0, l1;
+List&lt;int&gt;::iterator a, b, c, d;
+
+l0.push_back(1);     // l0: 1,
+l0.push_back(2);     // l0: 1,2,
+l0.push_back(3);     // l0: 1,2,3,
+l1.push_back(4);     // l1: 4,
+l1.push_back(5);     // l1: 4,5,
+l1.push_back(6);     // l1: 4,5,6,
+
+a = l0.begin();      // l0: 1a,2,3,
+b = l0.end();        // l0: 1a,2,3,b
+c = l1.begin();      // l1: 4c,5,6,
+d = l1.end();        // l1: 4c,5,6,d
+
+a--;                 // l0: 1a,2,3,b
+a++;                 // l0: 1,2a,3,b
+b++;                 // l0: 1,2a,3,b
+b--;                 // l0: 1,2a,3b,
+a.dodge(b);
+a++;                 // l0: 1,2,3b,a
+a--;                 // l0: 1,2a,3b,
+b--;                 // l0: 1,2ab,3,
+a++;                 // l0: 1,2b,3a,
+a--;                 // l0: 1a,2b,3,
+b--;                 // l0: 1ab,2,3,
+b--;                 // l0: 1ab,2,3,
+a++;                 // l0: 1b,2a,3,
+a--;                 // l0: 1ab,2,3,
+b++;                 // l0: 1a,2b,3,
+a++;                 // l0: 1,2b,3a,
+b++;                 // l0: 1,2,3ab,
+b++;                 // l0: 1,2,3a,b
+a++;                 // l0: 1,2,3,ab
+a++;                 // l0: 1,2,3,ab
+b++;                 // l0: 1,2,3,ab
+a.dodge(c);
+c.dodge(d);
+d.dodge(c);
+b--;                 // l0: 1,2,3b,a  l1: 4c,5,6,d
+a--;                 // l0: 1,2,3ab,  l1: 4c,5,6,d
+c--;                 // l0: 1,2,3ab,  l1: 4c,5,6,d
+c++;                 // l0: 1,2,3ab,  l1: 4,5c,6,d
+c++;                 // l0: 1,2,3ab,  l1: 4,5,6c,d
+c++;                 // l0: 1,2,3ab,  l1: 4,5,6,cd
+d--;                 // l0: 1,2,3ab,  l1: 4,5,6d,c
+c--;                 // l0: 1,2,3ab,  l1: 4,5c,6d,
+d--;                 // l0: 1,2,3ab,  l1: 4d,5c,6,
+c--;                 // l0: 1,2,3ab,  l1: 4cd,5,6,
+d--;                 // l0: 1,2,3ab,  l1: 4cd,5,6,
+c--;                 // l0: 1,2,3ab,  l1: 4cd,5,6,
+d++;                 // l0: 1,2,3ab,  l1: 4c,5d,6,
+c++;                 // l0: 1,2,3ab,  l1: 4,5d,6c,
+d++;                 // l0: 1,2,3ab,  l1: 4,5,6c,d
+c++;                 // l0: 1,2,3ab,  l1: 4,5,6,cd
+d++;                 // l0: 1,2,3ab,  l1: 4,5,6,cd
+c++;                 // l0: 1,2,3ab,  l1: 4,5,6,cd
+c.stopDodge();
+c--;                 // l0: 1,2,3ab,  l1: 4,5,6c,d
+d--;                 // l0: 1,2,3ab,  l1: 4,5d,6c,
+c--;                 // l0: 1,2,3ab,  l1: 4,5dc,6,
+c--;                 // l0: 1,2,3ab,  l1: 4c,5d,6,
+c++;                 // l0: 1,2,3ab,  l1: 4,5cd,6,
+c++;                 // l0: 1,2,3ab,  l1: 4,5d,6c,
+d.stopDodge();
+d++;                 // l0: 1,2,3ab,  l1: 4,5,6cd,</code></pre>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>list.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>List</code></span>. Haureu d’implementar els
+dos nous mètodes <span><code>dodge</code></span> i
+<span><code>stopDodge</code></span> dins
+<span><code>list.hh</code></span> a la part pública de la classe
+<span><code>iterator</code></span> (podeu trobar les capçaleres
+comentades dins <span><code>list.hh</code></span>), i modificar els dos
+mètodes <span><code>++</code></span> i els dos mètodes
+<span><code>–</code></span> convenientment (en realitat només cal
+modificar el pre-increment i el pre-decrement perquè el post-increment i
+post-decrement criden als primers). Necessitareu també algun atribut
+addicional per tal de recordar si l’iterador té un
+<span><code>dodge</code></span> actiu i amb qui, amb les convenients
+inicialitzacions.</p>
+<p>Més concretament, heu de fer els canvis que s’indiquen en algunes
+parts del codi de list.hh:</p>
+<pre><code>  // Iterators mutables
+  class iterator {
+    friend class List;
+    private:
+      List *plist;
+      Item *pitem;
+      // Add new attributes to remember if the iterator has an active &#39;dodge&#39;
+      // and with which other iterator.
+      
+    public:
+      
+    iterator() {
+      // Add initialization of new attributes.
+    }
+    
+    
+    // Adapt this function so that moving beyond boundaries does not trigger error,
+    // but leaves the iterator unchanged instead.
+    // Also, add the necessary adaptations so that, the method attempts one extra move
+    // when there is an active &#39;dodge&#39; and the first move implies pointing to the same place as
+    // the other involved iterator.
+    // Preincrement
+    iterator operator++()
+    /* Pre: el p.i apunta a un element E de la llista,
+       que no és el end() */
+    /* Post: el p.i apunta a l&#39;element següent a E 
+       el resultat és el p.i. */
+    {
+      if (pitem == &amp;(plist-&gt;itemsup)) {
+        cerr &lt;&lt; &quot;Error: ++iterator at the end of list&quot; &lt;&lt; endl;
+        exit(1);
+      }
+      pitem = pitem-&gt;next;
+      return *this;
+    }
+    
+	...
+
+    // Adapt this function so that moving beyond boundaries does not trigger error,
+    // but leaves the iterator unchanged instead.
+    // Also, add the necessary adaptations so that, the method attempts one extra move
+    // when there is an active &#39;dodge&#39; and the first move implies pointing to the same place as
+    // the other involved iterator.
+    // Predecrement
+    iterator operator--()
+    /* Pre: el p.i apunta a un element E de la llista que
+       no és el begin() */
+    /* Post: el p.i apunta a l&#39;element anterior a E,
+       el resultat és el p.i. */
+    {
+      if (pitem == plist-&gt;iteminf.next) {
+       cerr &lt;&lt; &quot;Error: --iterator at the beginning of list&quot; &lt;&lt; endl;
+       exit(1);
+      }
+      pitem = pitem-&gt;prev;
+      return *this;
+    }
+
+	...
+    
+    // Pre: &#39;it&#39; != &#39;this&#39;
+    // Post: Once executed, any move attempt (++ or --) on &#39;this&#39; will cause be
+    //       extented with one extra move attempt if the first move makes &#39;this&#39;
+    //       point to the same place as &#39;it&#39;.
+    //       All former dodge&#39;s are cancelled.
+    // Remove comment marks and implement this function:
+    // void dodge(iterator &amp;it) {
+    // }
+      
+    // Pre: &#39;this&#39; has an active dodge.
+    // Post: All former dodge&#39;s are cancelled.
+    // Remove comment marks and implement this function:
+    // void stopDodge() {
+    // }
+
+	...</code></pre>
+<p>No cal decidir que passa amb assignacions entre iteradors existents,
+doncs no es consideraran en els jocs de proves.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>list.hh</code></span>.
+Només cal que pugeu <span><code>list.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa comença amb una declaració d’unes quantes
+llistes (<span><code>l0, l1, ...</code></span>) i uns quants iteradors
+(<span><code>a,b,c,...</code></span>), i després té una seqüència de
+comandes sobre les llistes i els iteradors declarats. Com que ja us
+oferim el <span><code>main.cc</code></span>, no cal que us preocupeu
+d’implementar la lectura d’aquestes entrades. Només cal que implementeu
+la extensió de la classe <span><code>iterator</code></span> abans
+esmentada.</p>
+<p>Per simplificar, no hi haurà comandes que eliminin elements de les
+llistes, com <span><code>pop_back, pop_front i erase</code></span>.
+Podeu suposar que les comandes no fan coses extranyes, com fer que un
+iterador tingui un dodge a si mateix, i que sempre que un iterador sigui
+mogut, aquest estarà apuntant a alguna posició d’alguna llista. Podeu
+suposar que les comandes faran <span><code>stopDodge</code></span> només
+sobre iteradors que tinguin un dodge actiu. Però pot ser el cas que es
+faci un <span><code>dodge</code></span> sobre un iterador que ja tingui
+un <span><code>dodge</code></span> actiu. Com mencionavem abans, en
+aquestes situacions només l’últim <span><code>dodge</code></span>
+aplica.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada comanda d’escriptura sobre la sortida s’escriurà el
+resultat corresponent. El <span><code>main.cc</code></span> que us
+oferim ja fa això. Només cal que implementeu la extensió de la classe
+<span><code>iterator</code></span> abans esmentada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts:</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta, on totes les
+operacions tenen cost constant (excepte l’escriptura de tota la llista
+per la sortida, que té cost lineal), i capaç de superar els jocs de
+proves públics i privats. Entenem com a solució lenta una que no és
+ràpida, però és correcta i capaç de superar els jocs de proves
+públics.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:56:28.630Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

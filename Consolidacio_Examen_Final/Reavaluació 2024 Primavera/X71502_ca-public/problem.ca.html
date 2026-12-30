@@ -1,0 +1,98 @@
+<h1 id="agafar-elements-del-cim-dun-altre-stack-mantenint-lordre">Agafar
+elements del cim d’un altre Stack mantenint l’ordre</h1>
+<p>En aquest exercici estendrem la classe
+<span><code>Stack</code></span> afegint un nou mètode anomenat
+<span><code>take</code></span>. Aquest mètode té, com a paràmetres, un
+altre <span><code>Stack</code></span>, i un natural
+<span><code>k</code></span>, i la seva crida té com a efecte que movem
+els <span><code>k</code></span> elements del top de l’altre
+<span><code>Stack</code></span> al top del paràmetre implícit, i en el
+mateix ordre.</p>
+<p>Més específicament, suposem que un <span><code>Stack</code></span>
+<span><code>t</code></span> té contingut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,a_2,\ldots,a_n]</annotation></semantics></math>
+(on els elements els representem en ordre des del fons fins el top, i en
+particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>n</mi></msub><annotation encoding="application/x-tex">a_n</annotation></semantics></math>
+és l’element del top), i que un altre <span><code>Stack</code></span>
+<span><code>s</code></span> té contingut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[b_1,b_2,\ldots,b_m]</annotation></semantics></math>.
+Llavors, una crida <span><code>t.take(s, k)</code></span> té com a
+efecte que <span><code>t</code></span> passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo>,</mo><msub><mi>b</mi><mrow><mi>m</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,\ldots,a_n,b_{m-k+1},\ldots,b_m]</annotation></semantics></math>
+i <span><code>s</code></span> passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mrow><mi>m</mi><mo>−</mo><mi>k</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[b_1,\ldots,b_{m-k}]</annotation></semantics></math>.</p>
+<p>En el cas particular que <span><code>k</code></span> sigui més gran
+que <span><code>m</code></span>, llavors es mouen tots els elements de
+<span><code>s</code></span> a <span><code>t</code></span>. És a dir,
+<span><code>t</code></span> passa a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,\ldots,a_n,b_1,\ldots,b_m]</annotation></semantics></math>,
+i <span><code>s</code></span> passa a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[]</annotation></semantics></math>.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>stack.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Stack</code></span>. Haureu de buscar dins
+<span><code>stack.hh</code></span> les següents línies:</p>
+<pre><code>  // Pre:  Sigui [a1,...,an] el contingut del paràmetre implícit (des del fons fins al cim).
+  //       Sigui [b1,...,bm] el contingut de s.
+  //       k&gt;=0
+  // Post: En el cas en que k&gt;=m, aquest és el resultat:
+  //          [a1,...,an,b1,...,bm] és el contingut del paràmetre implícit.
+  //          [] és el contingut de s.
+  //       En canvi, en el cas k&lt;m, aquest és el resultat:
+  //          [a1,...,an,b{m-k+1},...,bm] és el contingut del paràmetre implícit.
+  //          [b1,...,b{m-k}] és el contingut de s.
+  // Descomenteu les següents dues linies i implementeu el mètode:
+  // void take(Stack&lt;T&gt; &amp;s, int k) {
+  // ...
+  // }</code></pre>
+<p>Descomenteu les linies que s’indiquen i implementeu el mètode.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>stack.hh</code></span>.
+Només cal que pugeu <span><code>stack.hh</code></span> al jutge.</p>
+<p><span><strong>Observació:</strong></span> En aquest exercici es
+prefereix una solució basada en manegar punters abans que una solució
+basada en cridar a mètodes primitius de la pròpia classe. De fet,
+manegar punters serà més ràpid, i fer-ho d’una altra forma possiblement
+provocarà que no supereu els jocs de proves privats.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa comença amb una declaració d’unes quantes
+piles d’strings (<span><code>s0, s1, ...</code></span>), i després té
+una seqüència de comandes sobre les piles declarades. Com que ja us
+oferim el <span><code>main.cc</code></span>, no cal que us preocupeu
+d’implementar la lectura d’aquestes entrades. Només cal que implementeu
+la extensió de la classe pila abans esmentada.</p>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni top
+sobre pila buida), ni farà coses extranyes com cridar a take de la
+pròpia pila (així que no cal que tracteu aquest cas).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe pila.
+Només cal que feu els canvis abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada comanda d’escriptura sobre la sortida s’escriurà el
+resultat corresponent. El <span><code>main.cc</code></span> que us
+oferim ja fa això. Només cal que implementeu la extensió de la classe
+cua abans esmentada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta i capaç de superar
+els jocs de proves públics i privats. Entenem com a solució lenta una
+que no és ràpida, però és correcta i capaç de superar els jocs de proves
+públics. Per exemple, una solució que superi tots els jocs de proves
+però que manegui incorrectament la memòria serà invalidada i tindrà nota
+0.</p>
+<p>Una solució basada en cridar a mètodes primitius de la pròpia classe
+possiblement serà lenta i, en cas que no ho sigui, pot tenir una certa
+penalització en la nota.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:55:12.636Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

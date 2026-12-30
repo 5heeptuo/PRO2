@@ -1,0 +1,65 @@
+<h1 id="afegir-el-mètode-getlast-a-la-classe-queue">Afegir el mètode
+getLast a la classe Queue</h1>
+<p>En aquest exercici afegirem el mètode
+<span><code>getLast</code></span> a la classe
+<span><code>Queue</code></span>. Simplement, retorna l’últim element de
+la cua, a diferència del mètode <span><code>front</code></span>, que en
+retorna el primer. Ambdós mètodes suposen, com a precondició, que la cua
+no està buida.</p>
+<p>Per exemple, suposeu que la <span><code>Queue</code></span>
+<span><code>q</code></span> conté els elements
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1,3,6]</annotation></semantics></math>
+(on els elements els representem en ordre des del front fins el final, i
+en particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>
+és l’últim element de la cua). Una crida
+<span><code>q.getLast()</code></span> retorna 6, mentre que una crida
+<span><code>q.front()</code></span> retorna 1.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>queue.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Queue</code></span>. Haureu de buscar dins
+<span><code>queue.hh</code></span> el següent fragment, descomentar les
+línies que s’indiquen i implementar el mètode.</p>
+<pre><code>  // Pre: el paràmetre implícit representa una cua no buida.
+  // Post: retorna l&#39;últim element de la cua representada pel paràmetre implícit.
+  // Remove &quot;//&quot; on the following two lines and implement the method.
+  // T getLast() {
+  // }</code></pre>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs fa include de
+<span><code>queue.hh</code></span>. Només cal que pugeu
+<span><code>queue.hh</code></span> al jutge.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa comença amb una declaració d’unes quantes cues
+d’enters (<span><code>q0, q1, ...</code></span>), i després té una
+seqüència de comandes sobre les cues declarades. Com que ja us oferim el
+<span><code>main.cc</code></span>, no cal que us preocupeu d’implementar
+la lectura d’aquestes entrades. Només cal que implementeu la extensió de
+la classe cua abans esmentada.</p>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni
+front ni getLast sobre cua buida).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe cua.
+Només cal que feu els canvis abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada comanda d’escriptura sobre la sortida s’escriurà el
+resultat corresponent. El <span><code>main.cc</code></span> que us
+oferim ja fa això. Només cal que implementeu la extensió de la classe
+cua abans esmentada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts:</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta i capaç de superar
+els jocs de proves públics i privats. Entenem com a solució lenta una
+que no és ràpida, però és correcta i capaç de superar els jocs de proves
+públics.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:54:01.689Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

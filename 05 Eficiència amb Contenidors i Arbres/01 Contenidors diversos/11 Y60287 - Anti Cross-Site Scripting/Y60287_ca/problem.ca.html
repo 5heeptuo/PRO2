@@ -1,0 +1,89 @@
+<h1 id="anti-cross-site-scripting">Anti Cross-Site Scripting</h1>
+<p>Volem <strong>eliminar</strong> certes paraules d’una seqüència de
+paraules a l’entrada, que representa una pàgina web. La seqüència està
+formada per paraules de dos tipus: paraules que són <em>tags</em>
+d’HTML, i paraules que no ho són. Del conjunt de les paraules que no són
+<em>tags</em> en parlarem com a &quot;text&quot;.</p>
+<p>Els <em>tags</em> HTML sempre tenen un <code>nom</code> delimitat per
+&quot;<code>&lt;</code>&quot; i &quot;<code>&gt;</code>&quot; i són de dos tipus:
+d’<strong>obrir</strong> (<code>&lt;nom&gt;</code>) i de
+<strong>tancar</strong> (<code>&lt;/nom&gt;</code>). Noteu que els de
+tancar tenen una barra (<code>/</code>) com a segon caràcter. Es pot
+pensar que una parella de <em>tags</em> d’obrir i tancar són com dos
+&quot;parèntesis&quot; d’obrir i tancar, però <strong>amb nom</strong>, de tal
+manera que els podem distingir entre ells. Per exemple, l’equivalent a
+&quot;<code>&lt;a&gt;&lt;b&gt;&lt;/b&gt;&lt;/a&gt;</code>&quot; seria
+&quot;<code>(())</code>&quot;, però en el cas dels <em>tags</em> podem distingir
+entre <code>a</code> i <code>b</code>.</p>
+<p>Tornant a la seqüència, les paraules d’entrada formen una pàgina HTML
+correcta, que vol dir que tots els <em>tags</em> d’obrir tindran un
+<em>tag</em> de tancar corresponent, tal com passa amb els parèntesis en
+una expressió ben parentitzada, però aquest cop amb
+<strong>correspondència de nom</strong>. Per exemple, les seqüències
+següents, una per línia, són pàgines HTML correctes.</p>
+<pre><code>&lt;html&gt; a &lt;head&gt; b &lt;/head&gt; &lt;body&gt; &lt;/body&gt; c &lt;/html&gt;
+a &lt;html&gt; &lt;head&gt; b &lt;t&gt; c &lt;/t&gt; &lt;/head&gt; &lt;body&gt; &lt;a&gt; d &lt;/a&gt; &lt;/body&gt; &lt;/html&gt;
+&lt;div&gt; &lt;p&gt; a &lt;span&gt; &lt;/span&gt; &lt;/p&gt; b c &lt;ul&gt; &lt;li&gt; d &lt;/li&gt; &lt;/ul&gt; &lt;/div&gt; e</code></pre>
+<p>També direm que en una seqüència com</p>
+<pre><code>&lt;p&gt; &lt;f1&gt; &lt;x&gt; &lt;/x&gt; &lt;/f1&gt; &lt;f2&gt; &lt;/f2&gt; &lt;/p&gt;</code></pre>
+<p>els tags <code>&lt;f1&gt;</code> i <code>&lt;f2&gt;</code> són
+<strong>fills directes</strong> del tag <code>&lt;p&gt;</code>. Això és
+perquè el tags <code>&lt;f1&gt;</code> i <code>&lt;f2&gt;</code>
+apareixen en l’àmbit delimitat per <code>&lt;p&gt;</code>, i no hi ha
+cap altre àmbit entremig. En aquest sentit, el tag
+<code>&lt;x&gt;</code> <em>no</em> és fill directe de
+<code>&lt;p&gt;</code> (ja que l’àmbit de <code>&lt;f1&gt;</code> està
+entremig de <code>&lt;p&gt;</code> i <code>&lt;x&gt;</code>), però
+<code>&lt;x&gt;</code> és fill directe de <code>&lt;f1&gt;</code>.</p>
+<p>Així doncs, el text que volem eliminar és el que està <strong>dins
+d’un <em>tag</em> <code>&lt;script&gt;</code></strong>, perquè podria
+ser codi JavaScript maliciós. Els <em>tags</em>
+<code>&lt;script&gt;</code> són especials en un fet important: a dins
+mai tenen altres <em>tags</em>, sempre tenen només text.</p>
+<p>Ara bé, no podem esborrar tot el text a dins dels <em>tags</em>
+<code>&lt;script&gt;</code>, perquè hi ha una <strong>excepció</strong>:
+quan el <em>tag</em> <code>&lt;script&gt;</code> és fill directe de
+<code>&lt;head&gt;</code> i alhora aquest és fill directe
+d’<code>&lt;html&gt;</code>. Per exemple, a la seqüència</p>
+<pre><code>&lt;html&gt; &lt;head&gt; &lt;script&gt; keep! &lt;/script&gt; &lt;/head&gt; &lt;/html&gt;</code></pre>
+<p>la paraula &quot;keep!&quot; no s’ha d’esborrar.</p>
+<p><strong>Codi disponible</strong></p>
+<p>Per poder fer el programa més còmodament, el codi públic d’aquest
+problema (la icona del gatet) proporciona:</p>
+<ul>
+<li><p>Un <code>Makefile</code> que compila el programa amb només fer
+<code>make</code>.</p></li>
+<li><p>Una carpeta <code>.vscode</code> que permet compilar i depurar
+només prement F5.</p></li>
+<li><p>Una classe <code>VStack</code> (<code>vstack.hh</code> i
+<code>vstack.cc</code>) amb dos mètodes especials: 1)
+<strong><code>top</code></strong>, que permet consultar el cim i també
+elements per sota del cim, i 2) <strong><code>contains</code></strong>,
+que permet saber si un element concret és a qualsevol posició de la
+pila.</p></li>
+<li><p>Funcions que treballen amb <em>tags</em> d’HTML
+(<code>html_elem.cc</code> i <code>html_elem.hh</code>).</p></li>
+</ul>
+<p>Tots els mètodes i funcions del codi proporcionat estan documentats
+en el format Doxygen.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Una seqüència de paraules (<code>string</code>s) amb paraules que són
+<em>tags</em> HTML i d’altres que no ho són. La seqüència forma una
+pàgina HTML correcta.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La mateixa seqüència eliminant les paraules de dins dels
+<em>tags</em> <code>&lt;script&gt;</code>, exceptuant les paraules dins
+d’un <code>&lt;script&gt;</code> que és fill directe de
+<code>&lt;head&gt;</code>, i alhora aquest <code>&lt;head&gt;</code> és
+fill directe d’<code>&lt;html&gt;</code>. Després de cada paraula cal
+posar un sol espai.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Descarrega el codi públic (icona del gatet), i implementa
+<code>main.cc</code>. Envia només <code>main.cc</code> al Jutge, no tot
+el projecte.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:36:44.332Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

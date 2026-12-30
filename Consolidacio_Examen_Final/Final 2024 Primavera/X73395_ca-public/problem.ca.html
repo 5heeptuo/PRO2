@@ -1,0 +1,313 @@
+<h1 id="construeix-arbres-i-accedeix-a-posicions-en-postordre">Construeix
+arbres i accedeix a posicions en postordre</h1>
+<p><span><strong>Preliminars:</strong></span></p>
+<p><span><strong>Preliminars:</strong></span> Recordeu que el recorregut
+en postordre d’un arbre és la llista dels nodes de l’arbre ordenada com
+segueix: en primer lloc, el recorregut en postordre del fill esquerra de
+l’arbre, després el recorregut en postordre del fill dret de l’arbre, i
+finalment l’arrel de l’arbre. En altres paraules:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>o</mi><mi>s</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>r</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mi>P</mi><mi>o</mi><mi>s</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>r</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>⋅</mo><mrow></mrow><mspace width="0.278em"></mspace><mi>P</mi><mi>o</mi><mi>s</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>r</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>⋅</mo><mrow></mrow><mspace width="0.278em"></mspace><mi>x</mi></mrow><annotation encoding="application/x-tex">Postordre(x(t_1,t_2))\;=\;Postordre(t_1)\;\cdot{}\;Postordre(t_2)\;\cdot{}\;x</annotation></semantics></math></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>o</mi><mi>s</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>r</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Postordre(()) = ()</annotation></semantics></math>,
+és a dir, el postordre de l’arbre buit és l’arbre buit.</p></li>
+</ul>
+<p>Donat un arbre de caràcters, el seu corresponent arbre de posicions
+en postordre és un arbre d’enters amb exactament la mateixa estructura
+(conjunt de posicions), i a on cada node guardarà la posició d’aquell
+node en el recorregut en postordre.</p>
+<pre><code>postorderTree(    a    )    =                     12
+                  |                               |
+              ---- ----                       ---- ----
+             |         |                     |         |
+             b         z                     10        11
+             |                               |
+      ------- -------                 ------- -------
+     |               |               |               |
+     e               x               5               9
+     |               |               |               |
+ ---- ----       ---- ----       ---- ----       ---- ----
+|         |     |         |     |         |     |         |
+p         w     b         g     1         4     6         8
+          |               |               |               |
+      ---- ----       ----            ---- ----       ----
+     |         |     |               |         |     |
+     a         m     e               2         3     7</code></pre>
+<p>En l’exemple anterior, fixeu-vos que el valor guardat en l’arbre
+original a posició en postordre 1 és ’p’, el valor guardat a posició en
+postordre 8 és ’g’, i el valor guardat a posició en postordre 12 és
+’a’.</p>
+<p><span><strong>Fi de preliminars</strong></span></p>
+<p>En aquest exercici, heu d’implementar un programa que llegeix
+comandes que manipulen variables que guarden àrbres binaris de
+caràcters. La primera comanda
+<span><code>numvars= </code><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math><code> ;</code></span>
+indica el nombre total
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+de variables. Els noms d’aquestes variables son
+<span><code>t0,…,t(n-1)</code></span>, i se suposa que inicialment
+cadascuna guarda un àrbre buit. Després venen comandes que construeixen
+nous àrbres a partir de variables i els assignen a variables (com per
+exemple <span><code>t2 =BinTree( a , t0 , t1 );</code></span>, i
+comandes que accedeixen als fills d’un arbre existent i els assignen a
+variables (com per exemple <span><code>t3 = t2 .left();</code></span> o
+<span><code>t3 = t2 .right();</code></span>). També hi ha comandes per a
+escriure per la sortida un àrbre en
+<span><code>INLINEFORMAT</code></span> (com per exemple
+<span><code>cout</code><code>&lt;&lt;</code><code> t2 </code><code>&lt;&lt;</code><code>endl;</code></span>),
+i comandes per a escriure el valor guardat en un arbre a una posició en
+postordre donada (com per exemple
+<span><code>cout</code><code>&lt;&lt;</code><code>valueAtPostorderPosition( t2 , 3 )</code><code>&lt;&lt;</code><code>endl;</code></span></p>
+<p>Aquest és un exemple d’entrada del programa:</p>
+<pre><code>numvars= 4 ;
+t1 =BinTree( a , t2 , t3 );
+t2 =BinTree( b , t1 , t3 );
+t3 =BinTree( c , t2 , t1 );
+cout&lt;&lt; t0 &lt;&lt;endl;
+cout&lt;&lt; t1 &lt;&lt;endl;
+cout&lt;&lt; t2 &lt;&lt;endl;
+cout&lt;&lt; t3 &lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 1 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 1 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 2 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 1 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 2 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 3 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 4 )&lt;&lt;endl;
+t1 =BinTree( d , t2 , t3 );
+t2 =BinTree( e , t1 , t3 );
+t3 =BinTree( f , t2 , t1 );
+cout&lt;&lt; t1 &lt;&lt;endl;
+cout&lt;&lt; t2 &lt;&lt;endl;
+cout&lt;&lt; t3 &lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 1 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 2 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 3 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 4 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 3 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 4 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 8 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 9 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 8 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 13 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 16 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 18 )&lt;&lt;endl;
+t1 = t3 .left();
+t2 = t1 .right();
+t3 = t2 .left();
+cout&lt;&lt; t1 &lt;&lt;endl;
+cout&lt;&lt; t2 &lt;&lt;endl;
+cout&lt;&lt; t3 &lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 3 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 4 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 8 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t1 , 9 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 1 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 2 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 3 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t2 , 4 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 1 )&lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( t3 , 2 )&lt;&lt;endl;</code></pre>
+<p>La sortida del programa amb la seqüència de comandes d’entrada
+anterior hauria de ser:</p>
+<pre><code>()
+a
+b(a,)
+c(b(a,),a)
+a
+a
+b
+a
+b
+a
+c
+d(b(a,),c(b(a,),a))
+e(d(b(a,),c(b(a,),a)),c(b(a,),a))
+f(e(d(b(a,),c(b(a,),a)),c(b(a,),a)),d(b(a,),c(b(a,),a)))
+a
+b
+a
+b
+a
+c
+d
+a
+b
+c
+d
+c
+e
+a
+b
+c
+d
+c
+e
+c
+d
+f
+e(d(b(a,),c(b(a,),a)),c(b(a,),a))
+c(b(a,),a)
+b(a,)
+a
+b
+c
+d
+c
+e
+a
+b
+a
+c
+a
+b</code></pre>
+<p>Com podeu observar a l’exemple d’entrada anterior, hi han espais en
+blanc per a facilitar la lectura.</p>
+<p><span><strong>GUIA PER A OBTENIR UNA SOLUCIÓ INEFICIENT QUE SUPERI
+ELS JOCS DE PROVES PÚBLICS</strong></span></p>
+<p>A continuació us posem una guia per a obtenir una solució lenta.
+Aquesta us permetrà superar els jocs de proves públics però no els
+privats, obtenint així la meitat de la nota. Per tal d’obtenir una
+solució ràpida, haureu de repensar el programa, quines dades convé
+mantenir, i com fer-les servir.</p>
+<p>Per a obtenir una solució lenta, n’hi ha prou amb guardar un vector
+de BinTree t[0...numvars-1] sobre el qual es guarden els àrbres que es
+van calculant. Totes les comandes es transformen en crides directes a
+mètodes de BinTree excepte
+<span><code>valueAtPostorderPosition</code></span>, per a la cual caldrà
+implementar una funció, amb el mateix nom, que rebi un arbre i un enter
+que representa una posició en postordre, i retorni el valor de l’arbre
+en aquella posició.</p>
+<p>Podeu utilitzar la plantilla següent, a on només hi manca implementar
+la funció <span><code>getValueAtPostorderPosition</code></span>.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cstdlib&gt;
+#include &lt;vector&gt;
+// Add more includes if you wish ...
+
+using namespace std;
+
+#include &quot;BinTree.hh&quot;
+
+typedef BinTree&lt;char&gt; BT;
+
+int getIdVar(string s)
+{
+    return atoi(s.substr(1).c_str());
+}
+
+// Add auxiliary functions if you wish ...
+
+char getValueAtPostorderPosition(BT t, int pos)
+{
+    // Implement this function ...
+}
+
+int main()
+{
+    string s1, s2, s3, s4, s5, s6, s7;
+    int numvars;
+    cin &gt;&gt; s1 &gt;&gt; numvars &gt;&gt; s2;
+    vector&lt;BT&gt; t(numvars);
+    while (cin &gt;&gt; s1 &gt;&gt; s2) {
+        if (s1[0] == &#39;t&#39;) {
+            int idvar = getIdVar(s1);
+            if (s2 == &quot;=BinTree(&quot;) {
+                char value;
+                cin &gt;&gt; value &gt;&gt; s3 &gt;&gt; s4 &gt;&gt; s5 &gt;&gt; s6 &gt;&gt; s7;
+                int idvar1 = getIdVar(s4);
+                int idvar2 = getIdVar(s6);
+                t[idvar] = BT(value, t[idvar1], t[idvar2]);
+            } else if (s2 == &quot;=&quot;) {
+                cin &gt;&gt; s3 &gt;&gt; s4;
+                int idvar1 = getIdVar(s3);
+                if (s4 == &quot;.left();&quot;) {
+                    t[idvar] = t[idvar1].left();
+                } else {
+                    t[idvar] = t[idvar1].right();
+                }
+            }
+        } else if (s1 == &quot;cout&lt;&lt;&quot;) {
+            int idvar = getIdVar(s2);
+            cin &gt;&gt; s3;
+            t[idvar].setOutputFormat(BinTree&lt;int&gt;::INLINEFORMAT);
+            cout &lt;&lt; t[idvar] &lt;&lt; endl;
+        } else if (s1 == &quot;cout&lt;&lt;valueAtPostorderPosition(&quot;) {
+            int idvar = getIdVar(s2);
+            int pos;
+            cin &gt;&gt; s3 &gt;&gt; pos &gt;&gt; s4;
+            cout &lt;&lt; getValueAtPostorderPosition(t[idvar], pos) &lt;&lt; endl;
+        } else {
+            cout &lt;&lt; &quot;Error: unexpected command &#39;&quot; &lt;&lt; s1 &lt;&lt; &quot;&#39;&quot; &lt;&lt; endl;
+            exit(1);
+        }
+    }
+}</code></pre>
+<p>Fixeu-vos que l’enunciat d’aquest exercici us ofereix el fitxer
+<span><code>BinTree.hh</code></span>. Us falta crear el fitxer
+<span><code>main.cc</code></span>, que podeu construïr, si voleu, a
+partir de la plantilla que us hem oferit abans. Només cal que pugeu
+<span><code>main.cc</code></span> al jutge.</p>
+<p><span><strong>Observació: Com us hem mencionat abans, la guia y el
+programa que us oferim com a plantilla indica com obtenir una solució
+lenta. Els arbres dels jocs de proves privats son molt grans, i això fa
+que, encara que implementeu molt bé
+<span><code>valueAtPostorderPosition</code></span>, s’obtingui temps
+límit excedit. Tot i així, els arbres dels jocs de proves privats tenen
+poca profunditat (doncs son bastant equilibrats). Per tant, cal repensar
+el programa i seguir un enfocament que faci que resoldre les comandes
+<span><code>valueAtPostorderPosition</code></span> tingui cost
+proporcional a com a molt la profunditat de l’arbre.</strong></span></p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>La primera linia de l’entrada és de la forma
+<span><code>numvars= LIMIT ;</code></span>, a on LIMIT és un nombre
+natural positiu. Després venen instruccions d’aquestes menes:</p>
+<pre><code>tNUM =BinTree( VALUE , tNUM1 , tNUM2 );
+tNUM1 = tNUM2 .left();
+tNUM1 = tNUM2 .right();
+cout&lt;&lt; tNUM &lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( tNUM , POSTORDERINDEX )&lt;&lt;endl;</code></pre>
+<p>On <span><code>VALUE</code></span> es una lletra minúscula,
+<span><code>NUM, NUM1, NUM2</code></span> son naturals en el rang
+{0,…,LIMIT-1}, i POSTORDERINDEX és un natural entre 1 i el nombre de
+nodes de l’arbre guardat en la variable que l’acompanya en la crida a
+<span><code>valueAtPostorderPosition</code></span>.</p>
+<p>Se suposa que les entrades son correctes. En particular, sempre es
+demana accedir a <span><code>left</code></span> o
+<span><code>right</code></span> d’arbres no buits.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada instrucció dels següents dos tipus, el vostre programa ha
+d’escriure el resultat esperat (l’arbre contingut en la variable en
+<span><code>INLINEFORMAT</code></span>, o el valor guardat per l’arbre
+contingut en la variable en la posició indicada per l’índex en
+postordre, segons el cas).</p>
+<pre><code>cout&lt;&lt; tNUM &lt;&lt;endl;
+cout&lt;&lt;valueAtPostorderPosition( tNUM , POSTORDERINDEX )&lt;&lt;endl;</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Podeu seguir l’enfocament que considereu oportú, i podeu utilitzar
+qualsevol de les estructures de dades presentades al curs
+(<span><strong>string, vector, stack, queue, list, map</strong></span>)
+com a element de suport, si ho considereu oportú. De totes maneres,
+<span><code>BinTree</code></span> ha de jugar un paper rellevant en la
+vostra solució. Qualsevol solució que ignori això i faci servir
+enfocaments o estructures de dades alternatives que no formen part de
+l’assignatura serà invalidada.</p>
+<p>Avaluació sobre 10 punts:</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta, on cada operació té
+cost <span><strong>CONSTANT</strong></span> (excepte per a la
+d’escriptura d’arbres, a on s’espera cost proporcional a la mida de
+l’arbre involucrat, i a la d’escriptura del valor a posició en
+postordre, a on s’espera cost proporcional a la profunditat d’aquella
+posició en l’arbre involucrat), i capaç de superar els jocs de proves
+públics i privats. Entenem com a solució lenta una que no és ràpida,
+però és correcta i capaç de superar els jocs de proves públics.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-25T21:24:29.527Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

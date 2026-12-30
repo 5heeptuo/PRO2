@@ -1,0 +1,72 @@
+<h1 id="cerca-de-subarbres-binaris">Cerca de subarbres binaris</h1>
+<p>Considerem la representació habitual amb nodes de la clase
+<em>Arbre</em> per manegar arbres binaris genèrics d’elements de tipus
+<em>T</em> que podeu trobar als fitxers públics. Un arbre només té un
+atribut: un punter al primer node. Cada node conté la seva info i dos
+punters que representen els seus succesors.</p>
+<p>Volem una nova operació de la classe que donat un arbre
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+i un valor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+de tipus <strong>T</strong> comprovi si
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+apareix en
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>;
+cas que la cerca sigui exitosa, ha d’obtenir el subarbre que tingui com
+a arrel l’aparició
+d’<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+més propera a l’arrel
+d’<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+Cas d’haver-hi diferents aparicions
+d’<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+a la distància mínima, ha d’obtenir el subarbre de més a l’esquerra. Feu
+servir la següent especificació:</p>
+<pre><code>void sub_arrel(Arbre&amp; asub, const T&amp; x)
+/* Pre: p.i. = A, asub es buit */
+/* Post: si A conte x, asub es el subarbre d&#39;A resultat de la cerca;
+   si A no conte x, asub es buit */</code></pre>
+<p>Exemples: siguin els següents arbres d’enters</p>
+<pre><code>a =    7           b =    4           c =   10           d =   -4      
+    /     \            /     \            /     \            /     \   
+   6      -2          9       6         -1      -2          6      -2  
+  / \     / \        / \     / \        /       / \        / \     /  
+-2  -3  -1   3     -1   3   8  -3     -2      -1   3     -1   3   8   
+                               /
+                              1</code></pre>
+<p>llavors les instruccions <strong>a.sub_arrel(a1, -2)</strong>,
+<strong>b.sub_arrel(b1, 1)</strong>, <strong>c.sub_arrel(c1,
+10)</strong>, <strong>d.sub_arrel(d1, 6)</strong> han de produir els
+següents arbres</p>
+<pre><code>a =   -2       b =  1      c =   10           d =    6      
+      / \                      /     \              / \   
+    -1   3                   -1      -2           -1   3  
+                             /       / \       
+                           -2      -1   3      </code></pre>
+<p>Dissenyeu aquesta operació sense utilitzar cap de les operacions
+públiques del arbres binaris, accedint directament als atributs de la
+classe <strong>Arbre</strong>. Si que podeu fer servir l’operació
+privada</p>
+<pre><code>static node_arbre* copia_node_arbre(node_arbre* m) 
+    /* Pre: cert */
+    /* Post: el resultat es NULL si m es NULL;
+       en cas contrari, el resultat apunta al node arrel 
+       d&#39;una jerarquia de nodes que es una copia de la
+       jerarquia de nodes que te el node apuntat per m com a arrel */</code></pre>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada és un arbre i un enter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida és un subarbre de l’arbre d’entrada amb
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+com a l’arrel amb les condicions de l’enunciat.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Només s’ha d’enviar un fitxer que contengui la funció amb la
+capçalera de l’enunciat i qualsevol altra funció auxiliar que cregueu
+convenient, sense la funció main i sense posar-hi cap “include”.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Alberto Moreno (adaptador), Ramon Ferrer i
+Cancho (responsable)</p>
+<p><span>Generació:</span> 2026-01-27T18:50:27.437Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

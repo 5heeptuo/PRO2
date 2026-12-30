@@ -1,0 +1,43 @@
+<h1 id="substitucions-en-un-arbre">Substitucions en un arbre</h1>
+<p>Afegir a la classe <code>ArbreGen</code> l’operació que s’especifica
+a continuació:</p>
+<pre><code>/**
+* @pre:  Cert.
+*
+* @post: En el paràmetre implícit s&#39;han substituït totes les
+*        ocurrències de &#39;x&#39; per &#39;y&#39;, i el resultat és el nombre
+*        de substitucions realitzades.
+*/ 
+int substituir(const T&amp; x, const T&amp; y);</code></pre>
+<p>(Trobareu el mètode <code>sustituir</code> al final del fitxer
+<code>ArbreG.hh</code>.)</p>
+<p>Els fitxers públics (icona del gatet) inclouen un <code>.tar</code>
+amb <code>main.cc</code>, <code>ArbreG.hh</code>,
+<code>ArbreG-io.h</code> i un <code>Makefile</code>. També s’inclou una
+còpia dels jocs de prova públics per comoditat. A la carpeta on es
+descomprimeixin es pot: compilar amb &quot;<code>make</code>&quot;; i testar amb
+&quot;<code>make test</code>&quot;.</p>
+<p>El <code>main.cc</code> ja s’encarrega de llegir l’entrada, fer la
+substitució i produir la sortida. Per lliurar, només és necessari pujar
+al Jutge el vostre fitxer <code>ArbreG.hh</code> modificat.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada ja la gestiona <code>main.cc</code> i conté una seqüència
+de substitucions, que comencen per la paraula <code>&quot;sust&quot;</code>,
+seguit del valor antic i el nou, seguit de l’arbre en un format generat
+per <code>ArbreG-io.hh</code> (més fàcil de llegir i escriure).</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>La sortida també la gestiona <code>main.cc</code> i és una seqüència
+amb els resultats de fer les substitucions en cada arbre, amb una frase
+indicant el nombre de substitucions realitzades seguit de l’arbre
+resultat.</p>
+<h2 class="unnumbered" id="observacions">Observacions</h2>
+<p>Per tal de programar l’operació anterior, podríeu necessitar alguna
+operació privada i possiblement <code>static</code>.</p>
+<p>No utilitzeu cap operació primitiva d’<code>ArbreGen</code>. Accediu
+directament als atributs de la classe per treballar.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:49:44.239Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

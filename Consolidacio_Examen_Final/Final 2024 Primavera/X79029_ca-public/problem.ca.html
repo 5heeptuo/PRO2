@@ -1,0 +1,122 @@
+<h1 id="agafar-elements-del-front-dun-altre-queue-en-el-mateix-ordre">Agafar
+elements del front d’un altre Queue en el mateix ordre</h1>
+<p>En aquest exercici estendrem la classe
+<span><code>Queue</code></span> afegint un nou mètode anomenat
+<span><code>take</code></span>. Aquest mètode té, com a paràmetres, un
+altre <span><code>Queue</code></span>, i un natural
+<span><code>k</code></span>, i la seva crida té com a efecte que movem
+els <span><code>k</code></span> elements del front de l’altre
+<span><code>Queue</code></span> al final del paràmetre implícit, i en el
+mateix ordre.</p>
+<p>Més específicament, suposem que un <span><code>Queue</code></span>
+<span><code>t</code></span> té contingut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,a_2,\ldots,a_n]</annotation></semantics></math>
+(on els elements els representem en ordre des del front fins el final, i
+en particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>1</mn></msub><annotation encoding="application/x-tex">a_1</annotation></semantics></math>
+és l’element del front), i que un altre <span><code>Queue</code></span>
+<span><code>q</code></span> té contingut
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[b_1,b_2,\ldots,b_m]</annotation></semantics></math>.
+Llavors, una crida <span><code>t.take(q, k)</code></span> té com a
+efecte que <span><code>t</code></span> passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,\ldots,a_n,b_1,\dots,b_k]</annotation></semantics></math>
+i <span><code>q</code></span> passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[b_{k+1},\ldots,b_m]</annotation></semantics></math>.</p>
+<p>Per exemple, si <span><code>t</code></span> conté
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3,1,5]</annotation></semantics></math>
+i <span><code>q</code></span> conté
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>9</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[9,4,6,8,2]</annotation></semantics></math>,
+llavors la crida <span><code>t.take(q, 3)</code></span> té com a efecte
+que <span><code>t</code></span> passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3,1,5,9,4,6]</annotation></semantics></math>,
+i que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[8,2]</annotation></semantics></math>.</p>
+<p>En el cas particular que <span><code>k</code></span> sigui més gran
+que <span><code>m</code></span>, llavors es mouen tots els elements de
+<span><code>s</code></span> a <span><code>t</code></span>. És a dir,
+<span><code>t</code></span> passa a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_1,\ldots,a_n,b_1,\ldots,b_m]</annotation></semantics></math>,
+i <span><code>q</code></span> passa a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[]</annotation></semantics></math>.</p>
+<p>Per exemple, si <span><code>t</code></span> conté
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3,1,5]</annotation></semantics></math>
+i <span><code>q</code></span> conté
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>9</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[9,4,6,8,2]</annotation></semantics></math>,
+llavors la crida <span><code>t.take(s, 10)</code></span> té com a efecte
+que <span><code>t</code></span> passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3,1,5,9,4,6,8,2]</annotation></semantics></math>,
+i que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+passi a contenir
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[]</annotation></semantics></math>.</p>
+<p>D’entre els fitxers que s’adjunten en aquest exercici, trobareu
+<span><code>queue.hh</code></span>, a on hi ha una implementació de la
+classe genèrica <span><code>Queue</code></span>. Haureu de buscar dins
+<span><code>queue.hh</code></span> les següents línies:</p>
+<pre><code>  // Pre:  Sigui [a1,...,an] el contingut del paràmetre implícit (des del front fins al final).
+  //       Sigui [b1,...,bm] el contingut de q.
+  //       k&gt;=0
+  // Post: En el cas en que k&gt;=m, aquest és el resultat:
+  //          [a1,...,an,b1,...,bm] és el contingut del paràmetre implícit.
+  //          [] és el contingut de q.
+  //       En canvi, en el cas k&lt;m, aquest és el resultat:
+  //          [a1,...,an,b1,...,bk] és el contingut del paràmetre implícit.
+  //          [b{k+1},...,bm] és el contingut de q.
+  // Descomenteu les següents dues linies i implementeu el mètode:
+  // void take(Queue&lt;T&gt; &amp;q, int k) {
+  // ...
+  // }</code></pre>
+<p>Descomenteu les linies que s’indiquen i implementeu el mètode.</p>
+<p>D’entre els fitxers que s’adjunten a l’exercici també hi ha
+<span><code>main.cc</code></span> (programa principal), i el podeu
+compilar directament, doncs inclou <span><code>queue.hh</code></span>.
+Només cal que pugeu <span><code>queue.hh</code></span> al jutge.</p>
+<p><span><strong>Observació:</strong></span> En aquest exercici es
+prefereix una solució basada en manegar punters abans que una solució
+basada en cridar a mètodes primitius de la pròpia classe
+(<span><code>push, pop, front</code></span>). De fet, manegar punters
+serà més ràpid, i fer-ho d’una altra forma possiblement provocarà que no
+supereu els jocs de proves privats, quedant-vos així amb la meitat de la
+nota.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>L’entrada del programa comença amb una declaració d’unes quantes cues
+d’strings (<span><code>q0, q1, ...</code></span>), i després té una
+seqüència de comandes sobre les cues declarades. Com que ja us oferim el
+<span><code>main.cc</code></span>, no cal que us preocupeu d’implementar
+la lectura d’aquestes entrades. Només cal que implementeu la extensió de
+la classe cua abans esmentada.</p>
+<p>Se suposa que la seqüència d’entrada serà correcta (sense pop ni
+front sobre cua buida), ni farà coses extranyes com cridar a take de la
+pròpia cua (així que no cal que tracteu aquest cas).</p>
+<p>El programa principal que us oferim ja s’encarrega de llegir aquestes
+entrades i fer les crides als corresponents mètodes de la classe cua.
+Només cal que feu els canvis abans esmentats.</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada comanda d’escriptura sobre la sortida s’escriurà el
+resultat corresponent. El <span><code>main.cc</code></span> que us
+oferim ja fa això. Només cal que implementeu la extensió de la classe
+cua abans esmentada.</p>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Avaluació sobre 10 punts: (Afegiu comentaris si el vostre codi no és
+prou clar)</p>
+<ul>
+<li><p>Solució lenta: 5 punts.</p></li>
+<li><p>solució ràpida: 10 punts.</p></li>
+</ul>
+<p>Entenem com a solució ràpida una que és correcta i capaç de superar
+els jocs de proves públics i privats. Entenem com a solució lenta una
+que no és ràpida, però és correcta i capaç de superar els jocs de proves
+públics. Per exemple, una solució que superi tots els jocs de proves
+però que manegui incorrectament la memòria serà invalidada i tindrà nota
+0.</p>
+<p>Una solució basada en cridar a mètodes primitius de la pròpia classe
+possiblement serà lenta i, en cas que no ho sigui, pot tenir una certa
+penalització en la nota.</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> PRO2</p>
+<p><span>Generació:</span> 2026-01-27T18:55:48.184Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>

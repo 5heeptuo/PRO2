@@ -1,0 +1,58 @@
+<h1 id="arbre-binari-de-graus-de-desequilibri">Arbre binari de graus de
+desequilibri</h1>
+<p>Considereu un arbre binari <code>t</code> de qualsevol tipus. Donat
+qualsevol subarbre <code>s</code> no buit de <code>t</code>, diem que el
+<em>grau de desequilibri</em> de <code>s</code> és la diferència entre
+l’alçada del seu fill esquerre i la del seu fill dret (pot ser positiva,
+zero o negativa).</p>
+<p>Diem que l’<em>arbre de graus de desequilibri</em> de <code>t</code>
+és un altre arbre binari <code>D</code> amb la mateixa forma que
+<code>t</code>, on el valor de cada node
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+és el grau de desequilibri del subarbre de <code>t</code> amb l’arrel a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<p>Un exemple, amb l’arbre <code>t</code> a l’esquerra, i l’arbre
+<code>D</code> de graus de desequilibri a la dreta:</p>
+<pre><code>t = 7                  D = 2
+    |-- 1                  |-- -1
+    |   |-- #              |   |-- #
+    |   &#39;-- 8              |   &#39;-- 0
+    &#39;-- 6                  &#39;-- -2
+        |-- 3                  |-- -2
+        |   |-- #              |   |-- #
+        |   &#39;-- 5              |   &#39;-- 0
+        |       |-- 2          |       |-- 0
+        |       &#39;-- 4          |       &#39;-- 0
+        &#39;-- 10                 &#39;-- 0</code></pre>
+<p>Implementeu la funció:</p>
+<pre><code>/**
+ * @brief Retorna l&#39;arbre de graus de desequilibri de `t`.
+ *
+ * @param t L&#39;arbre binari original.
+ * @returns L&#39;arbre de graus de desequilibri de `t`.
+ */
+BinTree&lt;int&gt; bintree_of_height_diffs(BinTree&lt;int&gt; t);</code></pre>
+<h2 class="unnumbered" id="observació">Observació</h2>
+<p>Els fitxers públics (icona del gatet) són: la classe
+<code>BinTree</code> (fitxer <code>bintree.hh</code>), l’entrada/sortida
+de <code>BinTree</code> (<code>bintree-io.hh</code>) i el programa
+principal. També hi ha un <code>Makefile</code> i el directori
+<code>.vscode</code> que té la configuració per compilar i debuggar amb
+VSCode.</p>
+<p>Has d’implementar <code>bintree_of_height_diffs</code> en un
+<strong>fitxer <code>.cc</code> nou</strong>, compilar (està preparat
+per poder compilar i debuggar amb VSCode), i finalment <strong>enviar
+només el fitxer amb la funció</strong>.</p>
+<h2 class="unnumbered" id="entrada">Entrada</h2>
+<p>Cada cas consisteix en una representació textual d’un arbre d’enters.
+(Aquesta lectura ja la fa el programa principal.)</p>
+<h2 class="unnumbered" id="sortida">Sortida</h2>
+<p>Per a cada cas, la sortida conté la representació textual de l’arbre
+resultant d’aplicar la funció <code>bintree_of_height_diffs</code>. (La
+sortida també la fa el programa principal.)</p>
+<h2 class="unnumbered" id="informació-del-problema">Informació del
+problema</h2>
+<p><span>Autoria:</span> Pau Fernández</p>
+<p><span>Generació:</span> 2026-03-24T11:39:03.282Z</p>
+<p>© <em>Jutge.org</em>, 2006–2026.<br />
+<a href="https://jutge.org">https://jutge.org</a></p>
